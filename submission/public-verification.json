@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-07T10:45:38.950Z",
+  "base": "https://prozac-downloadable-pledge-sail.trycloudflare.com",
+  "publicSessionStatus": 201,
+  "publicPdfStatus": 200,
+  "pages": 1,
+  "skills": [
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL"
+  ],
+  "profileSaved": false,
+  "notes": "Synthetic PDF only; no personal resume uploaded. Public browser flow also verified strict AI generation, edit, review, copy and persistence after reload. No emails sent."
+}

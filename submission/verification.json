@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-12-07T10:36:52.386Z",
+  "companies": [
+    "FamApp",
+    "Juspay",
+    "Razorpay",
+    "Zepto"
+  ],
+  "matchCount": 4,
+  "localAi": {
+    "requestedMode": "ai",
+    "provider": "llama.cpp",
+    "model": "proofr-local",
+    "fallbackReason": null,
+    "elapsedMs": 4351
+  },
+  "workflow": [
+    "profile",
+    "matching",
+    "sourced founder",
+    "strict local AI",
+    "edit",
+    "review",
+    "save",
+    "list",
+    "session isolation"
+  ],
+  "sendingEnabled": false,
+  "database": "in-memory; no user data changed",
+  "sampleDraft": {
+    "subject": "Exploring opportunities at Razorpay",
+    "body": "Hi Shashank Kumar,\n\nI'm Demo Candidate. I build backend tools with Node.js and TypeScript.\n\nWhat caught my attention: Razorpay provides payment acceptance and business payment products for companies in India.\n\nOne relevant project is Task Queue: Built a task queue for a personal workflow automation project.\n\nI would be interested in exploring how my task queue experience could support a personal workflow automation project for Razorpay.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Razorpay?\n\nBest,\nDemo Candidate",
+    "warnings": [
+      "No mailbox deliverability check has been performed. No email will be sent.",
+      "Self-published on the founder’s personal website, which identifies him as Razorpay founder and managing director. Observed 7 Dec 2026. Publication does not establish mailbox deliverability.",
+      "AI generated using supplied facts. Automated checks are limited; review every claim before using."
+    ]
+  }
+}

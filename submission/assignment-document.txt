@@ -1,0 +1,70 @@
+Outreach — Proofr assignment
+7 December 2026
+
+Approach
+
+I understood the problem as helping a candidate turn their actual experience into a relevant first conversation with an Indian startup founder. The product should answer three questions: who could be a fit, why that connection makes sense, and what I can honestly say to them.
+
+I built a complete profile → startup matches → founder evidence → editable email → saved draft flow. Users can upload a text-based PDF or enter their background manually. They review the extracted details before saving, explore ranked companies, inspect sources, generate a local-AI or template draft, edit it, mark it reviewed and copy it. The app never sends emails.
+
+Mapped showed “Start Pro to continue” after signup, with no free-access or dismiss option. I could not inspect its complete paid flow. I used the brief's description and explored ConnectEd's accessible background/search/draft workflow as secondary UX research. One useful finding was that a Stanford search returned Washington faculty, showing why relevance and source transparency matter. I built my own startup-focused workflow and visual design rather than claiming to reproduce screens I could not access.
+
+Data sourcing
+
+The live catalog contains FamApp, Juspay, Razorpay and Zepto, with six selected founders. I chose a small source-backed sample instead of a large unverified list. The shortlist favours consumer payments, payment APIs, open-source infrastructure and operational backend problems; it is biased toward fintech and is not representative of all Indian startups.
+
+Official company pages establish product context. Official team pages and primary investor profiles establish founder identity. Public repositories and technical-role listings supply technical context. Each company includes dated source links, a selection rationale and a note explaining the limits of its skill tags. Razorpay's Node.js SDK is integration evidence, not proof its whole backend uses Node. Older FamApp and Zepto listings are not presented as current vacancies or current stack guarantees.
+
+I selected Sambhav Jain for FamApp because Kush Taneja's YC bio says he stepped down from day-to-day operations. Juspay's sample selects Vimal Kumar; it does not claim he is the only founder. FamApp is shown under its current brand, with its former FamPay name explained. These decisions make identity resolution part of the research rather than treating every directory entry as current.
+
+Starting sources: https://www.famapp.in/about/ ; https://www.ycombinator.com/companies/fampay ; https://juspay.io/about ; https://www.accel.com/companies/juspay ; https://github.com/juspay/hyperswitch ; https://razorpay.com/newsroom/leadership-team/ ; https://github.com/razorpay/razorpay-node ; https://www.ycombinator.com/companies/zepto . The app contains additional direct sources and review notes.
+
+Email-finding method
+
+I confirmed founder identities, searched official and personal pages, and then inspected attributable public professional sources. The sample found four published addresses: Shashank Kumar's address on his own website, Harshil Mathur's in a named WHOIS contact, and Aadit Palicha's and Kaivalya Vohra's in the recipient list of a May 2025 public third-party letter. The weaker historical sources are labelled as such. No supported address was retained for Sambhav Jain or Vimal Kumar. Support inboxes and guessed patterns are not silently substituted for founder contacts.
+
+Address sources: https://shashankkr.com/ ; https://who.is/whois/razorpay.com ; https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4 . The last source is used only for its recipient list, not as an endorsement of its claims. Private-looking employee documents were excluded.
+
+The reproducible command npm.cmd run research:check performs basic syntax checks and caches DNS MX lookups by domain. Direct DNS was blocked in this environment, so it fell back to Google's public DNS-over-HTTPS endpoint. All four published addresses passed syntax checks and both distinct email domains had MX records. The dated report, including actual DNS answers, is available from the company Sources panel.
+
+This proves domain routing, not individual mailbox existence, ownership or deliverability. Zero mailboxes are verified. No SMTP probing or message delivery was performed. For unresolved contacts, the next step would inspect founder-owned GitHub profiles, public commit addresses and conference biographies, establish patterns from independent company contacts, and keep generated candidates explicitly inferred. That extension is proposed, not implemented. A future permitted verifier or controlled SMTP experiment must preserve catch-all, greylisted and unknown outcomes rather than treating acceptance as certainty.
+
+Matching and personalisation
+
+Ranking uses explainable weighted tag overlap: skills 50%, interests 25%, functional roles 15% and location 10%, renormalised over preferences the user supplied. Aliases such as Node.js/nodejs and Bangalore/Bengaluru are normalised, duplicates do not inflate scores, filters exclude mismatches and zero-overlap companies are omitted. A score describes overlap, not hiring probability.
+
+The AI receives the reviewed headline, company description, a relevant project and overlapping skills. A local model suggests a possible contribution angle. Factual text is assembled from supplied inputs, with provenance shown alongside the email. Output schemas, length checks and common fabrication checks reject unsuitable results; they are not semantic proof of every sentence. Automatic mode visibly falls back to a template on model failure. Users retain the final edit and review step, and edited drafts keep their original input evidence rather than claiming that evidence validates new edits.
+
+Tools and AI used
+
+I used Codex extensively for implementation, debugging, tests, research assistance and documentation. AI assistance was part of the development process and is disclosed here. The runtime uses the open-weight Qwen2.5-0.5B-Instruct Q4_K_M model through llama.cpp on the local CPU, without a paid inference API or API key. This small model keeps the experiment frugal but limits prose quality and concurrency. Model/runtime downloads are pinned and hash-checked by setup scripts.
+
+Public company pages, YC, Accel, GitHub, DNS and an openly published PDF supplied research evidence. The landing artwork was created or adapted using the image-generation tool; the application renders its actual interface in HTML/CSS. No keys are stored in the repository. No real founder received an email during the assignment.
+
+Tech stack and architecture
+
+React, TypeScript and Vite provide the frontend. Node.js, TypeScript and Fastify provide the API; TypeBox validates request shapes. SQLite stores anonymous sessions, reviewed profiles and draft snapshots. The sourced company catalog is versioned TypeScript with a portable JSON export. PDF extraction runs in a separate bounded worker process, and llama.cpp runs as a separate loopback service.
+
+A single backend can serve the built frontend and API, simplifying deployment and avoiding a separate frontend service. Session tokens isolate private workspaces and are stored as hashes in SQLite; the browser retains its access token. Tokens expire after seven days, and losing one loses access because account recovery is not implemented. PDF bytes and raw extracted resume text are not persisted. Only the profile fields the user saves are stored.
+
+The verification suite covers authentication, isolation, persistence, PDF handling, ranking, drafting, edits and static-file boundaries. A separate in-memory real-model check covers sourced companies, strict AI generation, saving, review and session isolation. The latest real-model check completed in roughly five seconds without fallback; that is one local measurement, not a scale benchmark. Docker packaging is provided; its image build has not been validated because Docker's daemon was unavailable here.
+
+Costs
+
+This sample used $0 in paid discovery, verification and inference API charges. Existing hardware, internet, electricity and any existing coding-tool subscription are excluded. Local inference has a real compute cost even when no API bill is incurred.
+
+For 1,000 founders, the same public-source/manual process plus syntax/MX checks can avoid paid API charges, assuming existing equipment and permitted resolver usage. It does not guarantee 1,000 discovered or verified mailboxes. At an illustrative 5–10 minutes of research per founder, manual work is about 83–167 hours; at an assumed ₹200/hour this is roughly ₹16,700–₹33,300. These are planning assumptions, not measured discovery throughput. Mailbox verification has not been implemented or priced as a proven service.
+
+The immediate shared preview uses a free Cloudflare Quick Tunnel to this machine. It is temporary: the computer, application, model and tunnel must stay running, and restarting the tunnel changes its URL. It has no production uptime guarantee. A conventional container deployment needs hosting and persistent storage; model compute must be budgeted separately. No paid hosting plan was purchased. At scale, total cost should be measured as hosting + storage + model CPU time + verification/network work + source-refresh labour, rather than extrapolating this prototype's $0 API bill.
+
+Limitations and trade-offs
+
+The database has four companies and six selected founders, four published addresses and zero verified mailboxes. Two founder addresses remain unknown; three published addresses rely on historical or third-party evidence. Source freshness, fuller coverage and mailbox verification remain substantive limitations.
+
+Matching is lexical and manually curated rather than semantic or learned. Some technical evidence comes from older job listings. The model is small, handles one generation at a time and can produce generic language. Validation catches common errors, not every unsupported implication. Resume extraction has no OCR and requires manual completion of projects and preferences. Anonymous sessions lack account recovery; rate limits are per process; SQLite suits one small instance. The temporary preview is not durable hosting. No bulk campaigns, automated sending or reply tracking are implemented.
+
+Beyond the product (brownie points)
+
+I would optimise for relevant conversations, not email volume. The first additions would be fresher source evidence, a clear distinction between founder and hiring-manager contacts, stronger project-to-company reasoning, and a candidate-controlled record of outreach outcomes. Feedback could improve ranking without encouraging fabricated commonalities or mass outreach.
+
+For scale, I would separate permitted source ingestion, identity resolution, candidate email discovery, verification and generation into queued jobs. Deduplicate people and domains, track provenance per fact, cache verification with timestamps, and preserve unknown/catch-all states. Move private workspace storage to PostgreSQL and shared rate limits to Redis; keep inference behind bounded workers and monitor latency and factual-error rates. Add account recovery, retention controls and deletion before expanding public use. As product owner, I would first validate whether users find the suggested people and explanations useful before expanding the catalog or building campaign automation.

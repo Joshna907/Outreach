@@ -1,0 +1,163 @@
+{
+  "checkedAt": "2026-12-07T10:12:45.183Z",
+  "method": "Basic syntax check and DNS MX lookup only. MX proves domain mail routing, not mailbox existence, ownership or deliverability. No SMTP probing and no emails sent.",
+  "summary": {
+    "companies": 4,
+    "founders": 6,
+    "publishedAddresses": 4,
+    "mxFoundAddresses": 4,
+    "mailboxVerified": 0,
+    "uniqueMailDomains": 2,
+    "paidApiCostUsd": 0
+  },
+  "results": [
+    {
+      "companyId": "famapp",
+      "founderId": "sambhav-jain",
+      "founder": "Sambhav Jain",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "juspay",
+      "founderId": "vimal-kumar",
+      "founder": "Vimal Kumar",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "razorpay",
+      "founderId": "shashank-kumar",
+      "founder": "Shashank Kumar",
+      "email": "shashank@razorpay.com",
+      "addressEvidence": "published",
+      "source": "https://shashankkr.com/",
+      "syntaxValid": true,
+      "domain": "razorpay.com",
+      "domainCheck": {
+        "status": "mx_found",
+        "records": [
+          {
+            "priority": 10,
+            "exchange": "alt4.aspmx.l.google.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt2.aspmx.l.google.com."
+          },
+          {
+            "priority": 1,
+            "exchange": "aspmx.l.google.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt1.aspmx.l.google.com."
+          },
+          {
+            "priority": 10,
+            "exchange": "alt3.aspmx.l.google.com."
+          }
+        ],
+        "transport": "DNS-over-HTTPS",
+        "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
+        "directDnsError": "ECONNREFUSED"
+      },
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "razorpay",
+      "founderId": "harshil-mathur",
+      "founder": "Harshil Mathur",
+      "email": "harshil@razorpay.com",
+      "addressEvidence": "published",
+      "source": "https://who.is/whois/razorpay.com",
+      "syntaxValid": true,
+      "domain": "razorpay.com",
+      "domainCheck": {
+        "status": "mx_found",
+        "records": [
+          {
+            "priority": 10,
+            "exchange": "alt4.aspmx.l.google.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt2.aspmx.l.google.com."
+          },
+          {
+            "priority": 1,
+            "exchange": "aspmx.l.google.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt1.aspmx.l.google.com."
+          },
+          {
+            "priority": 10,
+            "exchange": "alt3.aspmx.l.google.com."
+          }
+        ],
+        "transport": "DNS-over-HTTPS",
+        "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
+        "directDnsError": "ECONNREFUSED"
+      },
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "zepto",
+      "founderId": "aadit-palicha",
+      "founder": "Aadit Palicha",
+      "email": "aadit@zeptonow.com",
+      "addressEvidence": "published",
+      "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+      "syntaxValid": true,
+      "domain": "zeptonow.com",
+      "domainCheck": {
+        "status": "mx_found",
+        "records": [
+          {
+            "priority": 1,
+            "exchange": "smtp.google.com."
+          }
+        ],
+        "transport": "DNS-over-HTTPS",
+        "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
+        "directDnsError": "ECONNREFUSED"
+      },
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "zepto",
+      "founderId": "kaivalya-vohra",
+      "founder": "Kaivalya Vohra",
+      "email": "kaivalya@zeptonow.com",
+      "addressEvidence": "published",
+      "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+      "syntaxValid": true,
+      "domain": "zeptonow.com",
+      "domainCheck": {
+        "status": "mx_found",
+        "records": [
+          {
+            "priority": 1,
+            "exchange": "smtp.google.com."
+          }
+        ],
+        "transport": "DNS-over-HTTPS",
+        "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
+        "directDnsError": "ECONNREFUSED"
+      },
+      "mailboxStatus": "not_checked"
+    }
+  ]
+}

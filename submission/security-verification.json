@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-07T11:28:33.308Z",
+  "url": "https://kenneth-newsletter-fitness-recommendations.trycloudflare.com",
+  "publicCookie": {
+    "httpOnly": true,
+    "secure": true,
+    "sameSiteStrict": true,
+    "hostPrefix": true,
+    "credentialInResponseBody": false
+  },
+  "csrfWithoutToken": 403,
+  "profileSave": 200,
+  "strictAiDraft": 201,
+  "generator": "local-ai",
+  "headers": {
+    "csp": "default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+    "hsts": "max-age=31536000"
+  },
+  "sendingEnabled": false
+}
