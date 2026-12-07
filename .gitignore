@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.venv/
+data/
+coverage/
+*.log
+.runtime/
+tmp/
+submission/*.zip
+submission/google-doc-export.txt

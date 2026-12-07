@@ -1,0 +1,13 @@
+node_modules
+.runtime
+.venv
+.env
+.env.*
+!.env.example
+data
+dist
+web/dist
+tmp
+.git
+*.log
+submission
