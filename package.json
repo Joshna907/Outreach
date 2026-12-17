@@ -16,13 +16,14 @@
     "typecheck": "node scripts/run-secure.mjs typecheck",
     "test": "node scripts/run-secure.mjs test",
     "demo": "node scripts/run-secure.mjs demo",
-    "ai:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-local-ai.ps1",
-    "ai:serve": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local-ai.ps1",
-    "ai:smoke": "node scripts/run-secure.mjs ai-smoke",
     "research:check": "node scripts/run-secure.mjs check-founder-emails",
     "verify:product": "node scripts/run-secure.mjs verify-product",
     "share": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/share-preview.ps1",
-    "security:setup": "node scripts/setup-secure-runtime.mjs"
+    "security:setup": "node scripts/setup-secure-runtime.mjs",
+    "ai:evaluate": "node scripts/run-secure.mjs evaluate-ai",
+    "verify:storage": "node scripts/run-secure.mjs verify-storage",
+    "verify:ai-budget": "node scripts/run-secure.mjs verify-ai-budget",
+    "storage:migrate": "node scripts/run-secure.mjs migrate-storage"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.0",
@@ -33,6 +34,7 @@
     "@fastify/swagger": "^9.0.0",
     "@fastify/swagger-ui": "^6.1.5",
     "@fastify/type-provider-typebox": "^5.0.0",
+    "@libsql/client": "^0.17.0",
     "@sinclair/typebox": "^0.34.0",
     "fastify": "^5.0.0",
     "pdf-parse": "^2.4.5",

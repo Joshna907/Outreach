@@ -1,11 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { normalize } from './matching.js';
 import type { Draft, Profile, Startup } from './schemas.js';
+import { orderedProjects } from './projects.js';
 
-export function createDraft(profile: Profile, startup: Startup, founder: Startup['founders'][number]): Draft {
+export function createDraft(profile: Profile, startup: Startup, founder: Startup['founders'][number], projectIndex?: number): Draft {
   const now = new Date().toISOString();
   const companySkills = new Set(startup.skills.map(normalize));
-  const project = profile.projects.find(p => p.skills.some(s => companySkills.has(normalize(s))));
+  const chosen = projectIndex === undefined ? orderedProjects(profile, startup)[0] : { project: profile.projects[projectIndex]!, index: projectIndex };
+  const project = chosen?.project;
   const sharedSkills = profile.skills.filter(s => companySkills.has(normalize(s)));
   const context = `What caught my attention: ${startup.description}`;
   const contribution = project
@@ -19,6 +21,7 @@ export function createDraft(profile: Profile, startup: Startup, founder: Startup
     : `Would you be open to a brief conversation about where I could contribute at ${startup.name}?`;
   return {
     id: randomUUID(), startupId: startup.id, founderId: founder.id,
+    ...(chosen ? { selectedProject: { index: chosen.index, name: chosen.project.name, profileUpdatedAt: profile.updatedAt } } : {}),
     subject: `Exploring opportunities at ${startup.name}`,
     body: `Hi ${founder.name},\n\nI'm ${profile.name}. ${profile.headline}\n\n${context}\n\n${contribution}\n\n${ask}\n\nBest,\n${profile.name}`,
     status: 'draft', generator: 'template', isDemo: startup.isDemo,

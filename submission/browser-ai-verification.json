@@ -1,0 +1,39 @@
+{
+  "revisionDate": "2026-12-16",
+  "publicDeploymentUpdated": false,
+  "googleDocUpdated": false,
+  "typecheck": "passed: backend, tests, frontend",
+  "productionBuild": "passed",
+  "regressionTests": {
+    "passed": 39,
+    "failed": 0
+  },
+  "dependencyAudit": {
+    "vulnerabilities": 0,
+    "library": "@huggingface/transformers@4.3.2"
+  },
+  "testRuntime": "Node.js 22.22.3 on Windows; below the repository's recommended patched runtime floor",
+  "browserObserved": [
+    "workspace opens",
+    "fictional sample profile saves",
+    "four real startups are ranked",
+    "founder evidence and score breakdown render",
+    "browser worker starts and public model download reports progress",
+    "download cancellation terminates worker and enables retry",
+    "template draft can be created after cancelling AI download",
+    "draft editor shows word count, template provenance and evidence inputs"
+  ],
+  "realBrowserGenerationVerified": false,
+  "limitation": "The public model download was too slow in this environment to complete the real inference check. API validation tests use controlled model contributions and do not establish model quality.",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "dtype": "q8",
+  "remaining": [
+    "Complete an actual AI-only browser generation, inspect claims, edit, save and reopen",
+    "Evaluate at least five fictional profile/company cases",
+    "Deploy and test the public Render URL in a fresh browser",
+    "Update and verify the separately shared Google Doc"
+  ],
+  "historicalOnly": true,
+  "supersededBy": "Backend inference replaces browser AI. This file records the earlier browser experiment only."
+}

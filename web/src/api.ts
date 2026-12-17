@@ -84,8 +84,8 @@ class ApiClient {
   aiStatus() { return this.request<AiStatus>('/v1/ai/status', {}, false); }
   drafts(offset = 0) { return this.request<{ drafts: Draft[] }>(`/v1/drafts?limit=20&offset=${offset}`); }
   draft(id: string, signal: AbortSignal) { return this.request<Draft>(`/v1/drafts/${encodeURIComponent(id)}`, { signal }); }
-  createDraft(startupId: string, founderId: string, generationMode: GenerationMode) {
-    return this.request<Draft>('/v1/drafts', { method: 'POST', body: JSON.stringify({ startupId, founderId, generationMode }) });
+  createDraft(startupId: string, founderId: string, generationMode: GenerationMode, externalAiConsent = false, projectIndex?: number, profileUpdatedAt?: string) {
+    return this.request<Draft>('/v1/drafts', { method: 'POST', body: JSON.stringify({ startupId, founderId, generationMode, externalAiConsent, projectIndex, profileUpdatedAt }) });
   }
   saveDraft(id: string, patch: { subject?: string; body?: string; status?: Draft['status'] }) {
     return this.request<Draft>(`/v1/drafts/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(patch) });
@@ -95,8 +95,10 @@ class ApiClient {
 export const api = new ApiClient();
 export function errorMessage(error: unknown): string {
   if (error instanceof RequestError) {
+    if (error.code === 'AI_CONSENT_REQUIRED') return error.message;
     if (error.code === 'AI_INVALID_OUTPUT') return 'The AI draft did not pass our checks. Try again or use a template.';
     if (error.code === 'AI_TIMEOUT') return 'AI drafting took too long. Try again or use a template.';
+    if (['AI_QUOTA_EXCEEDED', 'AI_CONTEXT_TOO_LARGE'].includes(error.code)) return error.message;
     if (error.code.startsWith('AI_')) return 'AI drafting is unavailable right now. You can use a template instead.';
     if (error.status === 429) return 'You have made several requests. Please wait a minute before trying again.';
     if (error.status === 401) return 'Your workspace session has expired. Start a new workspace to continue.';

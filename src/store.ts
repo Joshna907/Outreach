@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type { Draft, Profile } from './schemas.js';
 import { ApiError } from './errors.js';
+import { BUDGET_SCHEMA, RESERVE_SQL, USAGE_SQL, reservationArgs, retrySeconds, type BudgetLimits } from './ai-budget.js';
 
 export type StoreOptions = { maxDrafts?: number; maxWorkspaceBytes?: number; cleanupIntervalMs?: number };
 export const MAX_WORKSPACE_DRAFTS = 100;
@@ -11,6 +12,19 @@ export const MAX_WORKSPACE_BYTES = 2 * 1024 * 1024;
 
 type RecordRow = { payload: string };
 const hash = (token: string) => createHash('sha256').update(token).digest('hex');
+
+// Preserve old saved drafts without attributing historical inference to Groq.
+export function readDraft(payload: string): Draft {
+  const draft = JSON.parse(payload);
+  if (draft.generator !== 'template') draft.generator = 'ai';
+  if (draft.generation && !['groq', 'template'].includes(draft.generation.provider)) draft.generation.provider = 'legacy';
+  return draft as Draft;
+}
+
+// Local development may use synchronous SQLite; hosted storage is asynchronous.
+export type WorkspaceStore = {
+  [K in keyof Store]: Store[K] extends (...args: infer A) => infer R ? (...args: A) => R | Promise<R> : never;
+};
 
 export class Store {
   private db: DatabaseSync;
@@ -43,6 +57,7 @@ export class Store {
       );
       CREATE INDEX IF NOT EXISTS drafts_owner ON drafts(owner);
     `);
+    for (const sql of BUDGET_SCHEMA) this.db.exec(sql);
     this.purgeExpired();
     this.cleanupTimer = setInterval(() => {
       try { this.purgeExpired(); }
@@ -51,7 +66,18 @@ export class Store {
     this.cleanupTimer.unref();
   }
   private purgeExpired() {
+    this.db.prepare('DELETE FROM ai_usage WHERE at <= ?').run(Date.now() - 86_400_000);
     this.db.prepare('DELETE FROM sessions WHERE expires_at <= ?').run(Date.now());
+  }
+  reserveAiBudget(tokens: number, limits: BudgetLimits) {
+    const now = Date.now();
+    const row = this.db.prepare(RESERVE_SQL).get(...reservationArgs(randomBytes(16).toString('hex'), now, tokens, limits));
+    if (row) return { allowed: true, retryAfterSeconds: 0 };
+    const usage = this.db.prepare(USAGE_SQL).get(now - 60_000, now - 60_000, now - 60_000, now - 86_400_000)!;
+    return { allowed: false, retryAfterSeconds: retrySeconds(usage, tokens, limits, now) };
+  }
+  pauseAiBudget(untilMs: number) {
+    this.db.prepare('INSERT INTO ai_cooldown VALUES (1, ?) ON CONFLICT(id) DO UPDATE SET until_ms = MAX(until_ms, excluded.until_ms)').run(untilMs);
   }
   assertCanCreateDraft(owner: string) {
     const row = this.db.prepare('SELECT COUNT(*) AS n FROM drafts WHERE owner = ?').get(owner) as { n: number };
@@ -111,12 +137,12 @@ export class Store {
   }
   getDraft(owner: string, id: string): Draft | undefined {
     const row = this.db.prepare('SELECT payload FROM drafts WHERE owner = ? AND id = ?').get(owner, id) as RecordRow | undefined;
-    return row ? JSON.parse(row.payload) as Draft : undefined;
+    return row ? readDraft(row.payload) : undefined;
   }
   listDrafts(owner: string, limit: number, offset: number): Draft[] {
     const rows = this.db.prepare('SELECT payload FROM drafts WHERE owner = ? ORDER BY rowid DESC LIMIT ? OFFSET ?')
       .all(owner, limit, offset) as RecordRow[];
-    return rows.map(row => JSON.parse(row.payload) as Draft);
+    return rows.map(row => readDraft(row.payload));
   }
   deleteDraft(owner: string, id: string) {
     return this.db.prepare('DELETE FROM drafts WHERE owner = ? AND id = ?').run(owner, id).changes > 0;

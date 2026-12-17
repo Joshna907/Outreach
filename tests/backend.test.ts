@@ -8,6 +8,9 @@ import { buildApp } from '../src/app.js';
 import { demoStartups } from '../src/fixtures.js';
 import { rankStartups, scoreStartup } from '../src/matching.js';
 import type { ProfileInput } from '../src/schemas.js';
+import type { Draft } from '../src/schemas.js';
+import { Store } from '../src/store.js';
+import { createDraft } from '../src/drafting.js';
 
 const profile: ProfileInput = {
   name: 'Test Candidate', headline: 'I build backend tools.',
@@ -15,6 +18,25 @@ const profile: ProfileInput = {
   targetRoles: ['Backend Engineer'], preferredLocations: ['Bengaluru'],
   projects: [{ name: 'Task Queue', summary: 'Built a queue for a personal project.', skills: ['Node.js'] }],
 };
+
+test('historical AI drafts remain readable without being attributed to Groq', t => {
+  const store = new Store(':memory:');
+  t.after(() => store.close());
+  const session = store.createSession();
+  const owner = store.authenticate(session.token)!;
+  const startup = demoStartups[0]!;
+  const draft = createDraft({ ...profile, updatedAt: new Date().toISOString() }, startup, startup.founders[0]!);
+  const historical = { ...draft, generator: 'local-ai', generation: {
+    requestedMode: 'ai', provider: 'llama.cpp', model: 'historical-model', fallbackReason: null, elapsedMs: 10,
+  } };
+  store.saveDraft(owner, historical as unknown as Draft);
+  const restored = store.getDraft(owner, draft.id)!;
+  assert.equal(restored.generator, 'ai');
+  assert.equal(restored.generation?.provider, 'legacy');
+  assert.equal(restored.generation?.model, 'historical-model');
+  assert.equal(restored.body, draft.body);
+  assert.equal(store.listDrafts(owner, 10, 0)[0]?.generation?.provider, 'legacy');
+});
 type App = Awaited<ReturnType<typeof buildApp>>;
 async function session(app: App) {
   const response = await app.inject({ method: 'POST', url: '/v1/sessions', payload: {} });

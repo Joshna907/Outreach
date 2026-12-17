@@ -1,8 +1,10 @@
 {
-  "product": "https://kenneth-newsletter-fitness-recommendations.trycloudflare.com",
-  "productType": "temporary preview; keep app, model, tunnel and computer running",
+  "product": "https://outreach-or8o.onrender.com/",
+  "productType": "User-provided Render URL. Deploy current Groq-only Dockerfile with AI_ENABLED=true and a server-only Free-plan GROQ_API_KEY; model runs externally.",
   "document": "https://docs.google.com/document/d/1LUmD5SdbpM2maIzYY40wjRDOz6gaxEajnNMEp0tX2ow/edit",
   "documentAccess": "Anyone with the link: Viewer",
   "submitted": false,
-  "documentNeedsUpdate": "Browser control was stopped. The Google Doc still contains the previous preview URL and older session-storage description."
+  "documentNeedsUpdate": false,
+  "documentVerification": "Rewritten 17 December 2026 with all nine required headings in order; saved to Drive and exported back for comparison. Share dialog confirms Anyone with the link: Viewer. An anonymous browser session was not independently tested.",
+  "deploymentNeedsUpdate": "Deploy the current Groq/Turso revision, including persistent shared inference budgets; verify production separately."
 }

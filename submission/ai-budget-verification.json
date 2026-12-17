@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-16T18:41:23.417Z",
+  "database": "Turso/libSQL",
+  "sharedReservationSurvivesReplacement": true,
+  "metadataOnlyReservation": true,
+  "realModelCalls": 0,
+  "emailsSent": 0,
+  "note": "One conservative request reservation remains in the rolling ledger; no existing workspace payload was read or migrated."
+}

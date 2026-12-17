@@ -1,0 +1,14 @@
+{
+  "checkedAt": "2026-12-16T18:27:18.262Z",
+  "provider": "Turso/libSQL",
+  "verified": [
+    "browser session survives app replacement",
+    "profile survives",
+    "reviewed draft edit survives",
+    "workspace isolation",
+    "session deletion"
+  ],
+  "modelCalls": 0,
+  "emailsSent": 0,
+  "testWorkspacesDeleted": true
+}

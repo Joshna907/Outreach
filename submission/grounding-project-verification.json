@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-12-17T03:13:19.678Z",
+  "groundingProtocol": "extractive-v1",
+  "originalUnsupportedStripeClaimRejected": true,
+  "forgedOrAlteredOutputsRejected": 54,
+  "tests": {
+    "fullSuitePassed": 69,
+    "targetedAiAndProjectTestsPassedAfterNegationContextFix": 16
+  },
+  "typechecksAndBuildPassed": true,
+  "browserReview": {
+    "storage": "Disposable in-memory workspace",
+    "profile": "Fictional sample with empty project skill tags",
+    "verified": [
+      "project summary retained",
+      "project technology mention shown in match reasons",
+      "project picker preview",
+      "template draft includes chosen untagged project",
+      "saved draft reopened in editor"
+    ],
+    "externalInferenceCalls": 0,
+    "emailsSent": 0
+  },
+  "research": {
+    "companies": 10,
+    "selectedFounders": 12,
+    "publishedAddresses": 5,
+    "syntaxPasses": 5,
+    "mxFoundAddresses": 5,
+    "uniqueMailDomains": 3,
+    "individualMailboxesVerified": 0,
+    "paidDiscoveryVerificationUsd": 0,
+    "effortScope": "Timed source-lookup batches only; human research time was not measured."
+  },
+  "googleDoc": {
+    "updated": true,
+    "requiredHeadingCount": 9,
+    "normalizedExportMatchesLocalText": true,
+    "sharing": "Anyone with the link: Viewer"
+  },
+  "limitations": [
+    "Source provenance does not independently verify user-entered experience or later edits.",
+    "No individual mailbox verification or production deployment performed."
+  ],
+  "realModelFollowup": {
+    "checkedAt": "2026-12-17T03:17:38.315Z",
+    "provider": "groq",
+    "groundingMode": "extractive-v1",
+    "strictModePassed": true,
+    "fallback": false,
+    "generationElapsedMs": 844,
+    "fixture": "Fictional candidate; in-memory workspaces, shared Turso budget ledger",
+    "emailsSent": 0,
+    "scope": "One functional example; not a broad writing-quality benchmark."
+  }
+}

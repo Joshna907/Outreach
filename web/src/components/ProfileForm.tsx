@@ -74,7 +74,7 @@ export default function ProfileForm(props: Props) {
           <label className="field"><span>Roles you are interested in</span><input name="targetRoles" maxLength={2500} value={form.targetRoles} onChange={event => field('targetRoles', event.target.value)} placeholder="e.g. Backend Engineer, Full Stack Engineer" /></label>
           <label className="field"><span>Preferred locations</span><input name="preferredLocations" maxLength={2500} value={form.preferredLocations} onChange={event => field('preferredLocations', event.target.value)} placeholder="e.g. Bengaluru, Remote" /></label>
           <label className="field full"><span>Interests or sectors</span><input name="interests" maxLength={2500} value={form.interests} onChange={event => field('interests', event.target.value)} placeholder="e.g. payments, AI, developer tools" /></label>
-        </div><p className="help">Use commas to separate multiple preferences. These influence ranking; you can apply stricter filters on the matches page.</p>
+        </div><p className="help">Use commas to separate preferences. Roles and locations are alternatives: any one match satisfies that preference. These influence ranking; you can apply stricter filters on the matches page.</p>
       </section>
 
       <section className="panel">

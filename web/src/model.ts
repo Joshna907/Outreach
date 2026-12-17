@@ -1,11 +1,9 @@
 import type { Draft, Profile, ProfileInput, Startup } from '../../src/schemas.js';
+import type { StartupMatch } from '../../src/matching.js';
 export type { Draft, Profile, ProfileInput, Startup };
 export type GenerationMode = 'auto' | 'ai' | 'template';
-export type AiStatus = { available: boolean; reason: string | null; model: string };
-export type Match = {
-  startup: Startup; score: number; reasons: string[];
-  breakdown: { dimension: string; matched: string[]; requested: number; weight: number }[];
-};
+export type AiStatus = { provider?: string; available: boolean; reason: string | null; model: string };
+export type Match = StartupMatch;
 export type Extraction = {
   text: string; pages: number;
   suggestedProfile: { name: string | null; skills: string[] };

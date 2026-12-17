@@ -1,16 +1,115 @@
 {
-  "checkedAt": "2026-12-07T10:12:45.183Z",
+  "checkedAt": "2026-12-17T02:59:51.797Z",
   "method": "Basic syntax check and DNS MX lookup only. MX proves domain mail routing, not mailbox existence, ownership or deliverability. No SMTP probing and no emails sent.",
   "summary": {
-    "companies": 4,
-    "founders": 6,
-    "publishedAddresses": 4,
-    "mxFoundAddresses": 4,
+    "companies": 10,
+    "founders": 12,
+    "publishedAddresses": 5,
+    "mxFoundAddresses": 5,
     "mailboxVerified": 0,
-    "uniqueMailDomains": 2,
+    "uniqueMailDomains": 3,
     "paidApiCostUsd": 0
   },
   "results": [
+    {
+      "companyId": "signoz",
+      "founderId": "pranay-prateek",
+      "founder": "Pranay Prateek",
+      "email": "pranay@signoz.io",
+      "addressEvidence": "published",
+      "source": "https://signoz.io/about-us/",
+      "syntaxValid": true,
+      "domain": "signoz.io",
+      "domainCheck": {
+        "status": "mx_found",
+        "records": [
+          {
+            "priority": 10,
+            "exchange": "aspmx2.googlemail.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt2.aspmx.l.google.com."
+          },
+          {
+            "priority": 5,
+            "exchange": "alt1.aspmx.l.google.com."
+          },
+          {
+            "priority": 10,
+            "exchange": "aspmx3.googlemail.com."
+          },
+          {
+            "priority": 1,
+            "exchange": "aspmx.l.google.com."
+          }
+        ],
+        "transport": "DNS-over-HTTPS",
+        "resolver": "https://dns.google/resolve?name=signoz.io&type=MX",
+        "directDnsError": "ECONNREFUSED"
+      },
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "appsmith",
+      "founderId": "abhishek-nayak",
+      "founder": "Abhishek Nayak",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "tooljet",
+      "founderId": "navaneeth-kalathil",
+      "founder": "Navaneeth Padanna Kalathil",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "chatwoot",
+      "founderId": "pranav-raj",
+      "founder": "Pranav Raj",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "sarvam",
+      "founderId": "pratyush-kumar",
+      "founder": "Pratyush Kumar",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
+    {
+      "companyId": "rocketlane",
+      "founderId": "srikrishnan-ganesan",
+      "founder": "Srikrishnan Ganesan",
+      "email": null,
+      "addressEvidence": "unknown",
+      "source": null,
+      "syntaxValid": null,
+      "domain": null,
+      "domainCheck": null,
+      "mailboxStatus": "not_checked"
+    },
     {
       "companyId": "famapp",
       "founderId": "sambhav-jain",
@@ -48,16 +147,8 @@
         "status": "mx_found",
         "records": [
           {
-            "priority": 10,
-            "exchange": "alt4.aspmx.l.google.com."
-          },
-          {
             "priority": 5,
             "exchange": "alt2.aspmx.l.google.com."
-          },
-          {
-            "priority": 1,
-            "exchange": "aspmx.l.google.com."
           },
           {
             "priority": 5,
@@ -66,6 +157,14 @@
           {
             "priority": 10,
             "exchange": "alt3.aspmx.l.google.com."
+          },
+          {
+            "priority": 10,
+            "exchange": "alt4.aspmx.l.google.com."
+          },
+          {
+            "priority": 1,
+            "exchange": "aspmx.l.google.com."
           }
         ],
         "transport": "DNS-over-HTTPS",
@@ -87,16 +186,8 @@
         "status": "mx_found",
         "records": [
           {
-            "priority": 10,
-            "exchange": "alt4.aspmx.l.google.com."
-          },
-          {
             "priority": 5,
             "exchange": "alt2.aspmx.l.google.com."
-          },
-          {
-            "priority": 1,
-            "exchange": "aspmx.l.google.com."
           },
           {
             "priority": 5,
@@ -105,6 +196,14 @@
           {
             "priority": 10,
             "exchange": "alt3.aspmx.l.google.com."
+          },
+          {
+            "priority": 10,
+            "exchange": "alt4.aspmx.l.google.com."
+          },
+          {
+            "priority": 1,
+            "exchange": "aspmx.l.google.com."
           }
         ],
         "transport": "DNS-over-HTTPS",

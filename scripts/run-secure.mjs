@@ -22,7 +22,7 @@ const scripts = {
   build: [[...tsc, '-p', 'tsconfig.json'], [...vite, 'build', '--config', 'web/vite.config.ts']],
   typecheck: [[...tsc, '--noEmit', '-p', 'tsconfig.json'], [...tsc, '-p', 'tsconfig.test.json'], [...tsc, '-p', 'web/tsconfig.json']],
   test: [['--import', 'tsx', '--test', ...(mode === 'test' ? readdirSync('tests').filter(name => name.endsWith('.test.ts')).map(name => `tests/${name}`) : [])]],
-  ...Object.fromEntries(['demo', 'ai-smoke', 'verify-product', 'check-founder-emails'].map(name => [name, [['--import', 'tsx', `scripts/${name}.ts`]]])),
+  ...Object.fromEntries(['demo', 'evaluate-ai', 'verify-product', 'verify-storage', 'verify-ai-budget', 'migrate-storage', 'check-founder-emails'].map(name => [name, [['--import', 'tsx', `scripts/${name}.ts`]]])),
 };
 const plans = scripts[mode];
 if (!plans) throw new Error('Unknown runtime command.');

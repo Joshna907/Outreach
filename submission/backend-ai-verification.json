@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-16T15:17:57.550249+00:00",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "browserInferenceRemoved": true,
+  "typecheck": "passed",
+  "productionBuild": "passed",
+  "regressionTests": {
+    "passed": 44,
+    "failed": 0
+  },
+  "realGroqGenerationVerified": true,
+  "renderDeploymentUpdated": false,
+  "containerBuildVerified": false,
+  "containerBlocker": "Docker daemon is not running",
+  "testRuntime": "Node.js 22.22.3; below the repository recommended patched runtime floor",
+  "communityExperiment": "community-ai-evaluation.json contains earlier real outputs. Several were generic; that adapter was removed from the final runtime.",
+  "nextCheck": "Deploy current Groq-only code with AI_ENABLED=true and the server-only Free-plan key; verify the public URL.",
+  "realModelCases": {
+    "accepted": 5,
+    "total": 5,
+    "report": "backend-ai-evaluation.json"
+  },
+  "fullApiWorkflow": "passed: profile, matching, sourced founder, strict backend AI, edit, review, save, reopen, session isolation",
+  "browserWorkflow": "passed: consent, AI-only generation, subject edit, save, page refresh, reopen with edited subject",
+  "keyPresentInBrowserBuild": false,
+  "publicRenderObservedStatus": {
+    "provider": "llama.cpp",
+    "model": "proofr-local",
+    "available": false,
+    "reason": "disabled"
+  },
+  "groqOnly": true,
+  "localInferenceRemoved": true,
+  "localModelFilesRemoved": true
+}

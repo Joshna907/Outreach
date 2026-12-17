@@ -9,11 +9,12 @@ import staticFiles from '@fastify/static';
 import { Type } from '@sinclair/typebox';
 import type { TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 import { AiDraftService, type AiOptions } from './ai.js';
+import { budgetFromEnv, createBudgetedGroqFetcher } from './groq.js';
 import { researchedStartups } from './catalog.js';
 import type { Startup } from './schemas.js';
 import { filterStartups, rankStartups } from './matching.js';
 import { DraftInputSchema, DraftPatchSchema, FiltersSchema, ProfileInputSchema } from './schemas.js';
-import { Store } from './store.js';
+import { openStore, type DatabaseOptions } from './storage.js';
 import { ApiError } from './errors.js';
 import { extractPdf, MAX_RESUME_BYTES, suggestProfile } from './resume.js';
 import { readFile } from 'node:fs/promises';
@@ -21,9 +22,8 @@ import { readResumeUpload } from './upload.js';
 import type { StoreOptions } from './store.js';
 import { CSP, assertBrowserOrigin, assertCsrf, cookieName, csrfFor, sessionToken, trustLocalProxy } from './security.js';
 
-export async function buildApp(options: {
+export async function buildApp(options: DatabaseOptions & {
   startups?: Startup[];
-  databasePath?: string;
   logger?: boolean;
   corsOrigin?: string;
   ai?: AiOptions;
@@ -43,9 +43,9 @@ export async function buildApp(options: {
   }).withTypeProvider<TypeBoxTypeProvider>();
   const startups = options.startups ?? researchedStartups;
   const dataset = startups.every(startup => startup.isDemo) ? 'demo' : 'researched';
-  const ai = new AiDraftService(options.ai);
-  const store = new Store(options.databasePath ?? './data/proofr.sqlite', options.storage);
-  app.addHook('onClose', async () => { ai.close(); store.close(); });
+  const store = await openStore(options);
+  const ai = new AiDraftService({ ...options.ai, fetcher: options.ai?.fetcher ?? createBudgetedGroqFetcher(store, budgetFromEnv(process.env)) });
+  app.addHook('onClose', async () => { ai.close(); await store.close(); });
   app.addHook('onSend', async (request, reply) => {
     reply.header('Cache-Control', 'no-store');
     reply.header('X-Content-Type-Options', 'nosniff');
@@ -60,9 +60,9 @@ export async function buildApp(options: {
   await app.register(cors, { origin: devOrigin, credentials: true, methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] });
   await app.register(rateLimit, {
     max: 120, timeWindow: '1 minute', ipv6Subnet: 64,
-    keyGenerator: request => {
+    keyGenerator: async request => {
       const token = sessionToken(request);
-      const owner = token ? store.authenticate(token) : null;
+      const owner = token ? await store.authenticate(token) : null;
       return owner ? `workspace:${owner}` : `ip:${rateLimit.normalizeIP(request.ip, 64)}`;
     },
   });
@@ -83,7 +83,7 @@ export async function buildApp(options: {
     openapi: {
       info: {
         title: 'Proofr Outreach Backend', version: '0.1.0',
-        description: 'Small sourced Indian startup research sample. Local AI drafting with explicit template fallback; no sending or mailbox verification.',
+        description: 'Small sourced Indian startup research sample. Groq API drafting with explicit template fallback; no sending or mailbox verification.',
       },
       components: { securitySchemes: { bearerAuth: { type: 'http', scheme: 'bearer' }, cookieAuth: { type: 'apiKey', in: 'cookie', name: '__Host-outreach_session' } } },
     },
@@ -92,7 +92,8 @@ export async function buildApp(options: {
 
   app.setErrorHandler<FastifyError>((error, _request, reply) => {
     if (error instanceof ApiError) {
-      return reply.code(error.statusCode).send({ error: { code: error.code, message: error.message } });
+      if (error.retryAfterSeconds) reply.header('Retry-After', String(error.retryAfterSeconds));
+      return reply.code(error.statusCode).send({ error: { code: error.code, message: error.message, ...(error.retryAfterSeconds ? { retryAfterSeconds: error.retryAfterSeconds } : {}) } });
     }
     const status = error.statusCode ?? 500;
     if (status >= 500) app.log.error(error);
@@ -111,7 +112,7 @@ export async function buildApp(options: {
   const secured: { security: Record<string, string[]>[]; tags: string[] } = { security: [{ bearerAuth: [] }, { cookieAuth: [] }], tags: ['Workspace'] };
   const authenticated = async (request: FastifyRequest) => {
     const token = sessionToken(request);
-    const owner = token ? store.authenticate(token) : null;
+    const owner = token ? await store.authenticate(token) : null;
     if (!owner) throw new ApiError(401, 'UNAUTHORIZED', 'Create a session and pass its token as Authorization: Bearer <token>.');
     if (token && !request.headers.authorization && !['GET', 'HEAD', 'OPTIONS'].includes(request.method)) assertCsrf(request, token, devOrigin);
     owners.set(request, owner);
@@ -121,8 +122,8 @@ export async function buildApp(options: {
     if (!owner) throw new ApiError(401, 'UNAUTHORIZED', 'Session required.');
     return owner;
   };
-  const profileOf = (owner: string) => {
-    const profile = store.getProfile(owner);
+  const profileOf = async (owner: string) => {
+    const profile = await store.getProfile(owner);
     if (!profile) throw new ApiError(409, 'PROFILE_REQUIRED', 'Save your profile with PUT /v1/profile first.');
     return profile;
   };
@@ -195,7 +196,7 @@ export async function buildApp(options: {
   });
 
   app.get('/health', { schema: { tags: ['System'], summary: 'Check backend readiness' } }, async () => ({
-    status: 'ok', dataset, drafting: ai.enabled ? 'local-ai-with-template-fallback' : 'template', sendingEnabled: false,
+    status: 'ok', dataset, drafting: ai.enabled ? 'groq-with-template-fallback' : 'template', sendingEnabled: false,
   }));
 
   app.get('/v1/ai/status', {
@@ -216,14 +217,14 @@ export async function buildApp(options: {
     onRequest: async request => assertBrowserOrigin(request, devOrigin),
     config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     schema: { tags: ['Session'], summary: 'Create an anonymous seven-day workspace', description: 'For compatibility with HTTP proxies, send an explicit empty JSON object: {}.' },
-  }, async (_request, reply) => reply.code(201).send(store.createSession()));
+  }, async (_request, reply) => reply.code(201).send(await store.createSession()));
 
   app.get('/v1/browser-session', {
     onRequest: authenticated,
     schema: { tags: ['Session'], summary: 'Restore an HttpOnly browser session and obtain its CSRF token' },
   }, async request => {
     const token = sessionToken(request)!;
-    return { ...store.sessionDetails(token), csrfToken: csrfFor(token) };
+    return { ...await store.sessionDetails(token), csrfToken: csrfFor(token) };
   });
   app.post('/v1/browser-session', {
     onRequest: async request => assertBrowserOrigin(request, devOrigin),
@@ -231,10 +232,10 @@ export async function buildApp(options: {
     schema: { tags: ['Session'], summary: 'Create or migrate a browser workspace; authentication secret is returned only in an HttpOnly cookie' },
   }, async (request, reply) => {
     let token = sessionToken(request);
-    let details = token ? store.sessionDetails(token) : undefined;
+    let details = token ? await store.sessionDetails(token) : undefined;
     if (request.headers.authorization && !details) throw new ApiError(401, 'UNAUTHORIZED', 'The old workspace has expired.');
     const created = !details;
-    if (!details) { const session = store.createSession(); token = session.token; details = { expiresAt: session.expiresAt }; }
+    if (!details) { const session = await store.createSession(); token = session.token; details = { expiresAt: session.expiresAt }; }
     reply.setCookie(cookieName(request), token!, { path: '/', httpOnly: true, secure: request.protocol === 'https', sameSite: 'strict', expires: new Date(details.expiresAt) });
     return reply.code(created ? 201 : 200).send({ ...details, csrfToken: csrfFor(token!) });
   });
@@ -243,7 +244,7 @@ export async function buildApp(options: {
     preHandler: authenticated,
     schema: { ...secured, summary: 'Delete this session and all its profiles and drafts' },
   }, async (request, reply) => {
-    store.deleteSession(ownerOf(request));
+    await store.deleteSession(ownerOf(request));
     reply.clearCookie(cookieName(request), { path: '/', secure: request.protocol === 'https', httpOnly: true, sameSite: 'strict' });
     return reply.code(204).send();
   });
@@ -253,7 +254,7 @@ export async function buildApp(options: {
     schema: { ...secured, summary: 'Create or replace your profile', body: ProfileInputSchema },
   }, async request => {
     const profile = { ...request.body, updatedAt: new Date().toISOString() };
-    store.saveProfile(ownerOf(request), profile);
+    await store.saveProfile(ownerOf(request), profile);
     return profile;
   });
   app.get('/v1/profile', {
@@ -275,8 +276,8 @@ export async function buildApp(options: {
     schema: { ...secured, summary: 'Rank startups against your saved profile', querystring: FiltersSchema },
   }, async request => ({
     dataset,
-    scoreMeaning: 'Weighted tag overlap from 0 to 100; not a hiring probability. Zero-overlap results are omitted.',
-    matches: rankStartups(profileOf(ownerOf(request)), startups, request.query),
+    scoreMeaning: 'Weighted fit from 0 to 100: skills and interests use proportional tag overlap; any acceptable role or location earns that preference\'s full weight. Empty preferences are excluded. Not a hiring probability; zero-score results are omitted.',
+    matches: rankStartups(await profileOf(ownerOf(request)), startups, request.query),
   }));
 
   app.post('/v1/drafts', {
@@ -284,19 +285,26 @@ export async function buildApp(options: {
     config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     schema: {
       ...secured, summary: 'Create an editable email draft; never sends', body: DraftInputSchema,
-      description: 'auto tries local AI and labels any template fallback; ai requires a valid model result and returns an error on failure; template skips AI.',
+      description: 'auto tries Groq AI and labels any template fallback; ai requires a valid model result and returns an error on failure; template skips AI.',
     },
   }, async (request, reply) => {
     const owner = ownerOf(request);
-    const profile = profileOf(owner);
+    const profile = await profileOf(owner);
+    if (request.body.projectIndex !== undefined) {
+      if (!profile.projects[request.body.projectIndex]) throw new ApiError(400, 'PROJECT_NOT_FOUND', 'Choose a project from your saved profile.');
+      if (request.body.profileUpdatedAt !== profile.updatedAt) throw new ApiError(409, 'PROFILE_CHANGED', 'Your saved profile changed. Reload it and choose the project again.');
+    }
     const startup = startupOf(request.body.startupId);
     const founder = startup.founders.find(f => f.id === request.body.founderId);
     if (!founder) throw new ApiError(404, 'FOUNDER_NOT_FOUND', 'Founder does not belong to this startup.');
-    store.assertCanCreateDraft(owner);
-    const draft = await ai.draft(profile, startup, founder, request.body.generationMode ?? 'auto');
+    if (ai.enabled && request.body.generationMode !== 'template' && !request.body.externalAiConsent) {
+      throw new ApiError(400, 'AI_CONSENT_REQUIRED', 'Allow sharing selected profile and project text with the external inference provider, or choose template mode.');
+    }
+    await store.assertCanCreateDraft(owner);
+    const draft = await ai.draft(profile, startup, founder, request.body.generationMode ?? 'auto', request.body.projectIndex);
     // Generation may take time; do not write if this session was deleted meanwhile.
     await authenticated(request);
-    store.saveDraft(owner, draft);
+    await store.saveDraft(owner, draft);
     return reply.code(201).send(draft);
   });
   app.get('/v1/drafts', {
@@ -308,11 +316,11 @@ export async function buildApp(options: {
         offset: Type.Optional(Type.Integer({ minimum: 0, default: 0 })),
       }, { additionalProperties: false }),
     },
-  }, async request => ({ drafts: store.listDrafts(ownerOf(request), request.query.limit ?? 20, request.query.offset ?? 0) }));
+  }, async request => ({ drafts: await store.listDrafts(ownerOf(request), request.query.limit ?? 20, request.query.offset ?? 0) }));
   app.get('/v1/drafts/:id', {
     preHandler: authenticated, schema: { ...secured, summary: 'Read a saved draft', params: idParams },
   }, async request => {
-    const draft = store.getDraft(ownerOf(request), request.params.id);
+    const draft = await store.getDraft(ownerOf(request), request.params.id);
     if (!draft) throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft not found.');
     return draft;
   });
@@ -321,7 +329,7 @@ export async function buildApp(options: {
     schema: { ...secured, summary: 'Edit subject, body, or review status', params: idParams, body: DraftPatchSchema },
   }, async request => {
     const owner = ownerOf(request);
-    const draft = store.getDraft(owner, request.params.id);
+    const draft = await store.getDraft(owner, request.params.id);
     if (!draft) throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft not found.');
     const textChanged = request.body.subject !== undefined || request.body.body !== undefined;
     const updated = {
@@ -329,13 +337,13 @@ export async function buildApp(options: {
       status: request.body.status ?? (textChanged ? 'draft' : draft.status),
       updatedAt: new Date().toISOString(),
     };
-    store.saveDraft(owner, updated);
+    await store.saveDraft(owner, updated);
     return updated;
   });
   app.delete('/v1/drafts/:id', {
     preHandler: authenticated, schema: { ...secured, summary: 'Delete a saved draft', params: idParams },
   }, async (request, reply) => {
-    if (!store.deleteDraft(ownerOf(request), request.params.id)) {
+    if (!await store.deleteDraft(ownerOf(request), request.params.id)) {
       throw new ApiError(404, 'DRAFT_NOT_FOUND', 'Draft not found.');
     }
     return reply.code(204).send();

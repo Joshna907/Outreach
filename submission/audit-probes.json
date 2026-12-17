@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-16T15:21:49.122Z",
+  "method": "Controlled local/in-memory probes; fake inference responses; no external model calls or emails.",
+  "ranking": {
+    "singleLocation": 100,
+    "alternativeLocations": 95,
+    "singleRole": 100,
+    "alternativeRoles": 93,
+    "projectOnlyMatch": 0
+  },
+  "fabricatedClaimAccepted": true,
+  "draftStatuses": [
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201,
+    201
+  ],
+  "modelCalls": 12,
+  "shortNameRejected": true,
+  "untaggedProjectIncludedInAiPrompt": false,
+  "publicObservations": {
+    "aiStatus": {
+      "provider": "llama.cpp",
+      "model": "proofr-local",
+      "available": false,
+      "reason": "disabled"
+    },
+    "browserSessionPostStatus": 201,
+    "cookieIssued": true
+  },
+  "mobileObservation": {
+    "viewportWidth": 390,
+    "viewportHeight": 844,
+    "profileHeadingTopPx": 751.56,
+    "firstNameInputTopPx": 1654.11,
+    "documentWidthPx": 380,
+    "note": "Read-only browser DOM measurements; no physical-device or complete accessibility certification."
+  }
+}

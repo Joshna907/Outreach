@@ -1,0 +1,188 @@
+{
+  "checkedAt": "2026-12-16T14:31:03.736Z",
+  "model": "koboldcpp/Qwen2.5-1.5B-Instruct",
+  "sendingEnabled": false,
+  "note": "Real-model outputs with fictional candidates. Lexical connection signals are screening aids, not a human quality score. Inspect every output.",
+  "results": [
+    {
+      "company": "Razorpay",
+      "project": "Webhook Replay",
+      "accepted": true,
+      "elapsedMs": 64475,
+      "projectQuoted": true,
+      "specificConnectionSignal": true,
+      "subject": "Webhook Replay",
+      "body": "Hi Shashank Kumar,\n\nI'm Sample Candidate 1. I build personal software projects and am looking for a backend engineering internship.\n\nI build personal software projects and am looking for a backend engineering internship.\n\nOne relevant project is Webhook Replay: Built a local webhook receiver with idempotent handlers and a replay queue.\n\nI would be interested in exploring how my webhook receiver experience could help with backend development at Razorpay.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Razorpay?\n\nBest,\nSample Candidate 1",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Razorpay provides payment acceptance and business payment products for companies in India.",
+          "sourceUrl": "https://razorpay.com/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Webhook Replay: Built a local webhook receiver with idempotent handlers and a replay queue.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F4",
+          "kind": "profile",
+          "text": "Candidate skills: Node.js",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "Razorpay",
+      "project": "SDK Playground",
+      "accepted": true,
+      "elapsedMs": 26647,
+      "projectQuoted": true,
+      "specificConnectionSignal": false,
+      "subject": "Node.js skills",
+      "body": "Hi Shashank Kumar,\n\nI'm Sample Candidate 2. I build personal software projects and am looking for a backend engineering internship.\n\nI build personal software projects and am looking for a backend engineering internship.\n\nOne relevant project is SDK Playground: Built a typed API client and an interactive playground to inspect request failures.\n\nI would be interested in exploring how my Node.js skills could help with backend development in your company.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Razorpay?\n\nBest,\nSample Candidate 2",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Razorpay provides payment acceptance and business payment products for companies in India.",
+          "sourceUrl": "https://razorpay.com/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "SDK Playground: Built a typed API client and an interactive playground to inspect request failures.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F4",
+          "kind": "profile",
+          "text": "Candidate skills: Node.js",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "Zepto",
+      "project": "Inventory Simulator",
+      "accepted": true,
+      "elapsedMs": 75100,
+      "projectQuoted": true,
+      "specificConnectionSignal": false,
+      "subject": "Candidate skills: Python, PostgreSQL",
+      "body": "Hi Aadit Palicha,\n\nI'm Sample Candidate 3. I build personal software projects and am looking for a backend engineering internship.\n\nI am a backend engineer looking for an internship, and I am interested in working with Python and PostgreSQL.\n\nOne relevant project is Inventory Simulator: Built a personal inventory simulator with stock reservations and concurrent order handling.\n\nI would be interested in exploring how my skills in Python and PostgreSQL could be applied in your backend engineering team.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Zepto?\n\nBest,\nSample Candidate 3",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Zepto is an Indian quick-commerce company delivering groceries and everyday products through a network of local fulfilment stores.",
+          "sourceUrl": "https://www.ycombinator.com/companies/zepto"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Inventory Simulator: Built a personal inventory simulator with stock reservations and concurrent order handling.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F4",
+          "kind": "profile",
+          "text": "Candidate skills: Python, PostgreSQL",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "Juspay",
+      "project": "Checkout Sandbox",
+      "accepted": true,
+      "elapsedMs": 105166,
+      "projectQuoted": true,
+      "specificConnectionSignal": true,
+      "subject": "Checkout sandbox with retry states and accessible form validation",
+      "body": "Hi Vimal Kumar,\n\nI'm Sample Candidate 4. I build personal software projects and am looking for a backend engineering internship.\n\nMy work on a checkout sandbox with retry states and accessible form validation interests me because I am looking for a backend engineering internship and I am skilled in TypeScript.\n\nOne relevant project is Checkout Sandbox: Built a checkout sandbox with retry states and accessible form validation.\n\nI would be interested in exploring how my backend engineering experience could help with the checkout products and payment infrastructure for businesses at Juspay.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Juspay?\n\nBest,\nSample Candidate 4",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Juspay builds payment infrastructure for businesses, including payment orchestration and checkout products.",
+          "sourceUrl": "https://juspay.io/about"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Checkout Sandbox: Built a checkout sandbox with retry states and accessible form validation.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F4",
+          "kind": "profile",
+          "text": "Candidate skills: TypeScript",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "FamApp",
+      "project": "Budget Notebook",
+      "accepted": true,
+      "elapsedMs": 67950,
+      "projectQuoted": true,
+      "specificConnectionSignal": false,
+      "subject": "Backend engineering internship",
+      "body": "Hi Sambhav Jain,\n\nI'm Sample Candidate 5. I build personal software projects and am looking for a backend engineering internship.\n\nI build personal software projects and am looking for a backend engineering internship.\n\nOne relevant project is Budget Notebook: Built a personal spending categoriser and a budget dashboard using sample transactions.\n\nI would be interested in exploring how my personal projects experience could help in backend engineering roles.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at FamApp?\n\nBest,\nSample Candidate 5",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "FamApp, formerly FamPay, offers consumer payments through UPI and cards, including its FamX wallet.",
+          "sourceUrl": "https://www.famapp.in/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Budget Notebook: Built a personal spending categoriser and a budget dashboard using sample transactions.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F4",
+          "kind": "profile",
+          "text": "Candidate skills: Python",
+          "sourceUrl": null
+        }
+      ]
+    }
+  ]
+}

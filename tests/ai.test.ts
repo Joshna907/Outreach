@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { buildApp } from '../src/app.js';
 import { demoStartups } from '../src/fixtures.js';
+import { GROQ_MODEL, GROQ_API_BASE } from '../src/groq.js';
 import { AiDraftService, type AiOptions } from '../src/ai.js';
 
 const profile = {
@@ -11,13 +12,14 @@ const profile = {
   projects: [{ name: 'Task Queue', summary: 'Built a queue for a personal project.', skills: ['Node.js'] }],
 };
 const email = {
-  profileFactId: 'F3',
-  contribution: 'I would be interested in exploring how my Task Queue experience could support your payment workflow tools for small businesses.',
+  profileFactId: 'F3', profileQuote: 'Built a queue for a personal project.',
+  companyQuote: 'payment workflow tools', action: 'prototype',
 };
 const json = (value: unknown, status = 200) => new Response(JSON.stringify(value), { status, headers: { 'content-type': 'application/json' } });
 const completion = (value: unknown = email, reason = 'stop') => json({
   choices: [{ finish_reason: reason, message: { content: JSON.stringify(value) } }],
 });
+
 async function setup(ai: AiOptions) {
   const app = await buildApp({ startups: demoStartups, databasePath: ':memory:', ai });
   const session = (await app.inject({ method: 'POST', url: '/v1/sessions' })).json();
@@ -25,7 +27,7 @@ async function setup(ai: AiOptions) {
   await app.inject({ method: 'PUT', url: '/v1/profile', headers, payload: profile });
   const generate = (generationMode: 'auto' | 'ai' | 'template' = 'auto') => app.inject({
     method: 'POST', url: '/v1/drafts', headers,
-    payload: { startupId: 'demo-payments', founderId: 'demo-founder-payments', generationMode },
+    payload: { startupId: 'demo-payments', founderId: 'demo-founder-payments', generationMode, externalAiConsent: true },
   });
   return { app, headers, generate };
 }
@@ -34,19 +36,18 @@ test('AI result uses structured input, is labelled, and saves provenance and edi
   let calls = 0;
   const { app, headers, generate } = await setup({ enabled: true, fetcher: async (url, init) => {
     calls++;
-    assert.equal(url, 'http://127.0.0.1:8081/v1/chat/completions');
+    assert.equal(url, `${GROQ_API_BASE}/v1/chat/completions`);
     assert.equal(init.redirect, 'error');
     const body = JSON.parse(init.body as string);
     assert.equal(body.stream, false);
-    assert.equal(body.response_format.type, 'json_schema');
-    assert.equal(body.response_format.json_schema.schema.properties.contribution.pattern, undefined);
-    assert.deepEqual(body.response_format.json_schema.schema.properties.profileFactId.enum, ['F1', 'F3', 'F4']);
-    assert.equal(body.model, 'proofr-local');
+    assert.equal(body.response_format.type, 'json_object');
+    assert.equal(body.model, GROQ_MODEL);
     assert.match(body.messages[0].content, /untrusted data/);
     const supplied = JSON.parse(body.messages.at(-1).content);
     assert.equal(supplied.companyName, 'Demo Payments');
     assert.equal(supplied.facts.find((fact: { id: string }) => fact.id === 'F3').text, 'Task Queue: Built a queue for a personal project.');
-    assert.ok(supplied.matchReasons.length > 0);
+    assert.equal(supplied.matchReasons, undefined);
+    assert.deepEqual(supplied.allowedProfileFactIds, ['F3']);
     assert.equal(supplied.recipientEmail, undefined);
     return completion();
   } });
@@ -55,17 +56,17 @@ test('AI result uses structured input, is labelled, and saves provenance and edi
   assert.equal(response.statusCode, 201, response.body);
   const draft = response.json();
   assert.equal(calls, 1);
-  assert.equal(draft.generator, 'local-ai');
-  assert.equal(draft.generation.model, 'proofr-local');
+  assert.equal(draft.generator, 'ai');
+  assert.equal(draft.generation.model, GROQ_MODEL);
   assert.equal(draft.generation.fallbackReason, null);
-  assert.deepEqual(draft.evidence.map((fact: { id: string }) => fact.id), ['F1', 'F2', 'F3', 'F4']);
+  assert.deepEqual(draft.evidence.map((fact: { id: string }) => fact.id), ['F1', 'F2', 'F3']);
   assert.ok(draft.warnings.some((warning: string) => warning.includes('review every claim')));
   assert.ok(!draft.warnings.some((warning: string) => warning.startsWith('Template draft')));
   const saved = (await app.inject({ url: `/v1/drafts/${draft.id}`, headers })).json();
   assert.deepEqual(saved.generation, draft.generation);
-  assert.ok(saved.body.includes('We build payment workflow tools for small businesses.'));
-  assert.ok(saved.body.includes('Task Queue: Built a queue for a personal project.'));
-  assert.ok(saved.body.includes(email.contribution));
+  assert.ok(saved.body.includes(email.companyQuote));
+  assert.ok(saved.body.includes(email.profileQuote));
+  assert.ok(saved.body.includes('prototyping a small experiment'));
   assert.match(saved.body, /Would you be open.*\?/);
   assert.ok(saved.body.endsWith('Best,\nTest Candidate'));
 });
@@ -96,12 +97,16 @@ test('unavailable and missing models have explicit auto fallback and strict AI e
 test('invalid outputs are never saved as AI drafts', async t => {
   for (const output of [
     { ...email, profileFactId: 'MADE_UP' },
-    { ...email, subject: 'Unexpected subject field' },
-    { ...email, contribution: email.contribution + ' I served 9000 users.' },
-    { ...email, contribution: email.contribution + ' Following your company closely.' },
-    { ...email, contribution: email.contribution + '\nContact invented@example.com' },
+    { ...email, unexpectedSubject: 'Unexpected field' },
+    { ...email, contribution: 'Unsupported invented claim' + ' I served 9000 users.' },
+    { ...email, contribution: 'Unsupported invented claim' + ' Following your company closely.' },
+    { ...email, contribution: 'Unsupported invented claim' + '\nContact invented@example.com' },
     { ...email, contribution: 'Too short.' },
     { ...email, subject: 'Job Offer: Backend Engineer' },
+    { ...email, opening: 'Your recent funding round raised 9000 dollars and I want to join.' },
+    { ...email, opening: profile.headline + ' I want to apply to your company.' },
+    { ...email, subject: 'Backend engineering internship' },
+    { ...email, subject: 'Great fit\nBcc: someone' },
     { ...email, contribution: 'I have been selected as the backend engineer for your team and am excited to start.' },
     { ...email, contribution: 'Test Candidate and Demo Founder A are in the process of discussing potential contributions.' },
     { ...email, contribution: 'I have extensive backend expertise and would be able to contribute to your product.' },
@@ -114,6 +119,52 @@ test('invalid outputs are never saved as AI drafts', async t => {
     assert.equal(strict.json().error.code, 'AI_INVALID_OUTPUT');
     assert.deepEqual((await app.inject({ url: '/v1/drafts', headers })).json().drafts, []);
   }
+});
+
+test('backend assembles grounded subject/opening from AI-selected source excerpts', async t => {
+  const { app, generate } = await setup({ enabled: true, fetcher: async () => completion(email) });
+  t.after(() => app.close());
+  const response = await generate('ai');
+  assert.equal(response.statusCode, 201, response.body);
+  const draft = response.json();
+  assert.equal(draft.subject, 'Task Queue for Demo Payments');
+  assert.ok(draft.body.includes('Your work on "payment workflow tools" caught my attention.'));
+  assert.ok(draft.body.includes(email.profileQuote));
+  assert.equal(draft.generation.provider, 'groq');
+  assert.equal((await app.inject({ method: 'POST', url: '/v1/drafts/browser-ai', payload: {} })).statusCode, 404);
+});
+
+test('the project selected by the model is the one quoted in the email', async t => {
+  const { app, headers, generate } = await setup({ enabled: true, fetcher: async () => completion({
+    ...email, profileFactId: 'F5', profileQuote: 'Built idempotent webhook handlers and replay tools.',
+  }) });
+  t.after(() => app.close());
+  await app.inject({ method: 'PUT', url: '/v1/profile', headers, payload: { ...profile, projects: [
+    ...profile.projects,
+    { name: 'Webhook Replay', summary: 'Built idempotent webhook handlers and replay tools.', skills: ['Node.js'] },
+  ] } });
+  const result = await generate('ai');
+  assert.equal(result.statusCode, 201, result.body);
+  assert.ok(result.json().body.includes('One project I could discuss is Webhook Replay:'));
+  assert.ok(!result.json().body.includes('One project I could discuss is Task Queue:'));
+});
+
+test('Groq drafts need complete personalisation and reject generic contribution text', async t => {
+  let generic = false;
+  const { app, headers } = await setup({ enabled: true, fetcher: async () => completion({
+    ...email,
+    ...(generic ? { contribution: 'I would be interested in exploring how my skills could help your company with backend development.' } : {}),
+  }) });
+  t.after(() => app.close());
+  const payload = { startupId: 'demo-payments', founderId: 'demo-founder-payments', generationMode: 'ai', externalAiConsent: true };
+  assert.equal((await app.inject({ method: 'POST', url: '/v1/drafts', headers, payload: { ...payload, externalAiConsent: false } })).json().error.code, 'AI_CONSENT_REQUIRED');
+  const good = await app.inject({ method: 'POST', url: '/v1/drafts', headers, payload });
+  assert.equal(good.statusCode, 201, good.body);
+  assert.equal(good.json().generation.provider, 'groq');
+  generic = true;
+  const bad = await app.inject({ method: 'POST', url: '/v1/drafts', headers, payload });
+  assert.equal(bad.statusCode, 422, bad.body);
+  assert.equal((await app.inject({ url: '/v1/drafts', headers })).json().drafts.length, 1);
 });
 
 test('malformed JSON, truncated completion, and oversized responses fall back visibly', async t => {
@@ -160,7 +211,7 @@ test('concurrent AI requests are bounded and deletion during generation prevents
 });
 
 test('readiness checks model identity and disabled service stays offline', async t => {
-  const service = new AiDraftService({ enabled: true, fetcher: async () => json({ data: [{ id: 'proofr-local' }] }) });
+  const service = new AiDraftService({ enabled: true, fetcher: async () => json({ data: [{ id: GROQ_MODEL }] }) });
   assert.equal((await service.status()).available, true);
   assert.equal((await new AiDraftService({ enabled: true, fetcher: async () => json({ data: [{ id: 'another-model' }] }) }).status()).reason, 'model_not_found');
   const { app, generate } = await setup({ enabled: false, fetcher: async () => { throw new Error('No network'); } });
@@ -168,6 +219,5 @@ test('readiness checks model identity and disabled service stays offline', async
   assert.equal((await app.inject({ url: '/v1/ai/status' })).json().reason, 'disabled');
   assert.equal((await generate('ai')).statusCode, 503);
   assert.equal((await generate()).json().generation.fallbackReason, 'disabled');
-  assert.throws(() => new AiDraftService({ baseUrl: 'https://example.com' }), /loopback/);
-  assert.throws(() => new AiDraftService({ baseUrl: 'http://127.0.0.1:8081/path' }), /loopback/);
+  assert.throws(() => new AiDraftService({ timeoutMs: 0 }), /AI_TIMEOUT_MS/);
 });

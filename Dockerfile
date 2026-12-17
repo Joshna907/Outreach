@@ -10,7 +10,7 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 FROM node:22.23.5-bookworm-slim
-ENV NODE_ENV=production HOST=0.0.0.0 PORT=3001 AI_ENABLED=false DATABASE_PATH=/app/data/proofr.sqlite
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3001 AI_ENABLED=true DATABASE_PATH=/app/data/proofr.sqlite
 WORKDIR /app
 COPY --from=build /app/package.json /app/package-lock.json ./
 COPY --from=build /app/node_modules ./node_modules

@@ -65,6 +65,9 @@ export type Startup = Static<typeof StartupSchema>;
 
 export const DraftInputSchema = Type.Object({
   startupId: text(100), founderId: text(100),
+  projectIndex: Type.Optional(Type.Integer({ minimum: 0, maximum: 9 })),
+  profileUpdatedAt: Type.Optional(text(40)),
+  externalAiConsent: Type.Optional(Type.Boolean()),
   generationMode: Type.Optional(Type.Union([
     Type.Literal('auto'), Type.Literal('ai'), Type.Literal('template'),
   ], { default: 'auto' })),
@@ -78,16 +81,18 @@ export const DraftPatchSchema = Type.Object({
 }, { ...strict, minProperties: 1 });
 export type DraftPatch = Static<typeof DraftPatchSchema>;
 export type Draft = {
+  selectedProject?: { index: number; name: string; profileUpdatedAt: string };
   id: string;
   startupId: string;
   founderId: string;
   subject: string;
   body: string;
   status: 'draft' | 'reviewed' | 'archived';
-  generator: 'template' | 'local-ai';
+  generator: 'template' | 'ai';
   generation?: {
+    groundingMode?: 'extractive-v1';
     requestedMode: import('./ai.js').GenerationMode;
-    provider: 'template' | 'llama.cpp';
+    provider: 'template' | 'groq' | 'legacy';
     model: string | null;
     fallbackReason: import('./ai.js').AiFailure | null;
     elapsedMs: number;

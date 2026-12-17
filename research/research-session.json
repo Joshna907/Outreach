@@ -1,0 +1,105 @@
+{
+  "reviewedAt": "2026-12-16T19:09:41.111Z",
+  "method": "Manually assisted review of public company, founder, investor, repository and documentation pages. No scraping jobs, signups, paid lookups, SMTP probes or founder emails.",
+  "timingScope": "Only explicitly timed browser-search batches below. Excludes exploratory searches before instrumentation, reading/decision time, implementation and source maintenance. Not human minutes per founder and not a per-1,000-founder throughput estimate.",
+  "lookupElapsedSeconds": 36.232000000000006,
+  "batches": [
+    {
+      "startedAt": "2026-12-16T19:03:55.755Z",
+      "completedAt": "2026-12-16T19:03:58.567Z",
+      "elapsedSeconds": 2.812,
+      "pages": [
+        "https://signoz.io/about-us/",
+        "https://www.appsmith.com/about-us",
+        "https://www.tooljet.com/about",
+        "https://plane.so/about",
+        "https://www.chatwoot.com/team",
+        "https://www.rocketlane.com/about-us"
+      ],
+      "scope": "Official product/founder sources. Lookup time only; excludes earlier exploratory searches and implementation."
+    },
+    {
+      "startedAt": "2026-12-16T19:04:19.239Z",
+      "completedAt": "2026-12-16T19:04:22.467Z",
+      "elapsedSeconds": 3.228,
+      "pages": [
+        "https://github.com/SigNoz/signoz",
+        "https://github.com/appsmithorg/appsmith",
+        "https://github.com/ToolJet/ToolJet",
+        "https://github.com/makeplane/plane",
+        "https://github.com/chatwoot/chatwoot",
+        "https://developer.rocketlane.com/"
+      ],
+      "scope": "Technical evidence and location checks. Lookup wall time only."
+    },
+    {
+      "startedAt": "2026-12-16T19:04:49.515Z",
+      "completedAt": "2026-12-16T19:05:00.959Z",
+      "elapsedSeconds": 11.444,
+      "queries": [
+        "Sarvam official founders/location",
+        "Rocketlane official Chennai evidence",
+        "Appsmith official India evidence",
+        "Chatwoot official founder/contact evidence"
+      ],
+      "scope": "Founder/location corroboration; lookup wall time only."
+    },
+    {
+      "startedAt": "2026-12-16T19:06:24.682Z",
+      "completedAt": "2026-12-16T19:06:30.044Z",
+      "elapsedSeconds": 5.362,
+      "pages": [
+        "https://www.ycombinator.com/companies/chatwoot",
+        "https://community.appsmith.com/a/abhisheknayak",
+        "https://pranay01.com/",
+        "https://www.sarvam.ai/about-us",
+        "https://www.sarvam.ai/announcing-series-b",
+        "https://github.com/sarvamai/sarvam_python_sdk",
+        "https://www.rocketlane.com/authors/srikrishnan"
+      ],
+      "scope": "Primary founder/India evidence and Sarvam SDK. Lookup wall time only."
+    },
+    {
+      "startedAt": "2026-12-16T19:07:13.859Z",
+      "completedAt": "2026-12-16T19:07:17.833Z",
+      "elapsedSeconds": 3.974,
+      "scope": "Location and SDK corroboration searches; lookup wall time only."
+    },
+    {
+      "startedAt": "2026-12-16T19:07:39.700Z",
+      "completedAt": "2026-12-16T19:07:43.625Z",
+      "elapsedSeconds": 3.925,
+      "scope": "Public professional contact corroboration and location checks; lookup wall time only."
+    },
+    {
+      "startedAt": "2026-12-16T19:07:59.240Z",
+      "completedAt": "2026-12-16T19:08:04.727Z",
+      "elapsedSeconds": 5.487,
+      "scope": "Repository language and official office checks; lookup wall time only."
+    }
+  ],
+  "companiesAdded": [
+    "SigNoz",
+    "Appsmith",
+    "ToolJet",
+    "Chatwoot",
+    "Sarvam AI",
+    "Rocketlane"
+  ],
+  "candidateExcluded": [
+    {
+      "company": "Plane",
+      "reason": "Screened product/founder sources but did not retain enough corroborated India/location evidence in this pass."
+    }
+  ],
+  "contactDecision": {
+    "retainedNewProfessionalAddresses": 1,
+    "unknownNewContacts": 5,
+    "ambiguousExcluded": "SigNoz Ankit Nayan contact text/link discrepancy; presentation endpoint unavailable, so no second address was retained."
+  },
+  "cost": {
+    "paidDiscoveryUsd": 0,
+    "paidVerificationUsd": 0,
+    "humanResearchTime": "Not measured; timed lookup runtime must not be substituted for human research time."
+  }
+}

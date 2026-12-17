@@ -1,16 +1,9 @@
 import type { Filters, ProfileInput, Startup } from './schemas.js';
+import { projectSkills } from './projects.js';
 
-const aliases: Record<string, string> = {
-  node: 'nodejs', 'node.js': 'nodejs', 'node js': 'nodejs', nodejs: 'nodejs',
-  ts: 'typescript', js: 'javascript', 'react.js': 'react', reactjs: 'react',
-  postgres: 'postgresql', k8s: 'kubernetes', golang: 'go',
-  bangalore: 'bengaluru', 'full-stack engineer': 'full stack engineer',
-};
-export function normalize(value: string): string {
-  const clean = value.trim().toLowerCase().replace(/\s+/g, ' ');
-  return aliases[clean] ?? clean;
-}
-const unique = (values: string[]) => [...new Map(values.map(v => [normalize(v), v.trim()])).values()];
+import { normalize } from './normalize.js';
+export { normalize } from './normalize.js';
+const unique = (values: readonly string[]) => [...new Map(values.map(v => [normalize(v), v.trim()])).values()];
 
 export function filterStartups(startups: Startup[], filters: Filters): Startup[] {
   return startups.filter(startup =>
@@ -22,11 +15,11 @@ export function filterStartups(startups: Startup[], filters: Filters): Startup[]
 
 export function scoreStartup(profile: ProfileInput, startup: Startup) {
   const dimensions = [
-    { key: 'skills', label: 'Relevant skills', weight: 50, wanted: profile.skills, available: startup.skills },
-    { key: 'interests', label: 'Shared interests', weight: 25, wanted: profile.interests, available: startup.interests },
-    { key: 'roles', label: 'Relevant roles (not confirmed vacancies)', weight: 15, wanted: profile.targetRoles, available: startup.relevantRoles },
-    { key: 'location', label: 'Preferred location', weight: 10, wanted: profile.preferredLocations, available: [startup.location] },
-  ];
+    { key: 'skills', label: 'Skill mentions in profile and projects', weight: 50, matchMode: 'coverage', wanted: [...profile.skills, ...profile.projects.flatMap(projectSkills)], available: startup.skills },
+    { key: 'interests', label: 'Shared interests', weight: 25, matchMode: 'coverage', wanted: profile.interests, available: startup.interests },
+    { key: 'roles', label: 'Relevant roles (not confirmed vacancies)', weight: 15, matchMode: 'any', wanted: profile.targetRoles, available: startup.relevantRoles },
+    { key: 'location', label: 'Preferred location', weight: 10, matchMode: 'any', wanted: profile.preferredLocations, available: [startup.location] },
+  ] as const;
   let weighted = 0;
   let totalWeight = 0;
   const reasons: string[] = [];
@@ -34,17 +27,28 @@ export function scoreStartup(profile: ProfileInput, startup: Startup) {
     const wanted = unique(d.wanted);
     const available = new Set(d.available.map(normalize));
     const matched = wanted.filter(v => available.has(normalize(v)));
-    const fraction = wanted.length ? matched.length / wanted.length : 0;
+    // Skills/interests measure coverage. Roles/locations are acceptable alternatives:
+    // one match satisfies that preference, regardless of how many others are listed.
+    const fraction = !wanted.length ? 0 : d.matchMode === 'any'
+      ? Number(matched.length > 0)
+      : matched.length / wanted.length;
     if (wanted.length) {
       totalWeight += d.weight;
       weighted += fraction * d.weight;
     }
     if (matched.length) reasons.push(`${d.label}: ${matched.join(', ')}`);
-    return { dimension: d.key, matched, requested: wanted.length, weight: d.weight };
+    return { dimension: d.key, label: d.label, matchMode: d.matchMode, fraction, matched, requested: wanted.length, weight: d.weight };
   });
   const score = totalWeight ? Math.round(weighted / totalWeight * 100) : 0;
-  return { startup, score, reasons, breakdown };
+  const projectEvidence = profile.projects.flatMap((project, index) => {
+    const matchedSkills = unique(projectSkills(project)).filter(skill => startup.skills.some(available => normalize(available) === normalize(skill)));
+    return matchedSkills.length ? [{ index, name: project.name, matchedSkills }] : [];
+  });
+  for (const project of projectEvidence) reasons.push(`Project evidence: ${project.name} mentions ${project.matchedSkills.join(', ')}`);
+  return { startup, score, reasons, breakdown, projectEvidence };
 }
+
+export type StartupMatch = ReturnType<typeof scoreStartup>;
 
 export function rankStartups(profile: ProfileInput, startups: Startup[], filters: Filters) {
   return filterStartups(startups, filters)

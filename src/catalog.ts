@@ -1,8 +1,10 @@
 import type { Startup } from './schemas.js';
+import { expandedStartups } from './catalog-expansion.js';
 
 // Manually curated from public sources on 7 December 2026. Not a vacancies feed.
 // Skills describe the linked public code/role evidence, not the entire internal stack.
 export const researchedStartups: Startup[] = [
+  ...expandedStartups,
   {
     id: 'famapp', name: 'FamApp', isDemo: false, researchedAt: '2026-12-07',
     description: 'FamApp, formerly FamPay, offers consumer payments through UPI and cards, including its FamX wallet.',

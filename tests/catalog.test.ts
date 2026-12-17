@@ -10,10 +10,11 @@ FormatRegistry.Set('uri', value => { try { return ['https:', 'http:'].includes(n
 FormatRegistry.Set('email', value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
 
 test('real catalog has attributable contact evidence and no invented email addresses', () => {
-  assert.equal(researchedStartups.length, 4);
+  assert.equal(researchedStartups.length, 10);
   const founders = researchedStartups.flatMap(s => s.founders);
-  assert.equal(founders.length, 6);
-  assert.equal(founders.filter(f => f.email).length, 4);
+  assert.equal(founders.length, 12);
+  assert.equal(founders.filter(f => f.email).length, 5);
+  assert.ok(new Set(researchedStartups.map(company => company.sector)).size >= 5);
   for (const company of researchedStartups) {
     // Formats are also checked by the API's schemas; structural check here avoids a global format registry.
     assert.equal(Value.Check(StartupSchema, company), true);
@@ -30,16 +31,18 @@ test('real catalog has attributable contact evidence and no invented email addre
 });
 
 test('default API ranks real companies and creates sourced drafts without sending', async t => {
+  let testNow = Date.now();
+  t.mock.method(Date, 'now', () => testNow);
   const app = await buildApp({ databasePath: ':memory:', ai: { enabled: false } });
   t.after(() => app.close());
   const companies = await app.inject({ url: '/v1/startups' });
   assert.equal(companies.statusCode, 200);
-  assert.equal(companies.json().startups.length, 4);
+  assert.equal(companies.json().startups.length, 10);
   assert.equal(companies.json().dataset, 'researched');
   const report = await app.inject({ url: '/v1/research' });
   assert.equal(report.statusCode, 200);
   assert.equal(report.json().summary.mailboxVerified, 0);
-  assert.equal(report.json().summary.publishedAddresses, 4);
+  assert.equal(report.json().summary.publishedAddresses, 5);
   assert.ok(companies.json().startups.every((s: { isDemo: boolean }) => !s.isDemo));
   const token = (await app.inject({ method: 'POST', url: '/v1/sessions' })).json().token;
   const headers = { authorization: `Bearer ${token}` };
@@ -50,7 +53,9 @@ test('default API ranks real companies and creates sourced drafts without sendin
   } });
   const matches = (await app.inject({ url: '/v1/matches', headers })).json().matches;
   assert.equal(matches[0].startup.id, 'razorpay');
+  let generated = 0;
   for (const company of researchedStartups) for (const founder of company.founders) {
+    if (generated++ === 10) testNow += 60_001; // Respect the ten-draft/minute route limit.
     const response = await app.inject({ method: 'POST', url: '/v1/drafts', headers,
       payload: { startupId: company.id, founderId: founder.id, generationMode: 'template' } });
     assert.equal(response.statusCode, 201);
