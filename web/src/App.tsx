@@ -7,6 +7,7 @@ import { DraftEditor, DraftList } from './components/Drafts';
 import { EmptyState, Notice, Pill, WorkspaceIcon } from './components/ui';
 import LandingPage from './components/LandingPage';
 import { aiPresentation } from './ai-presentation';
+import { profileFormAfterSave } from './profile-save';
 
 const initialEdit = (draft: Draft): DraftEdit => ({ subject: draft.subject, body: draft.body, reviewed: draft.status === 'reviewed' });
 
@@ -27,7 +28,8 @@ export default function App() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [startups, setStartups] = useState<Startup[]>([]);
   const [ai, setAi] = useState<AiStatus | null>(null);
-  const [checkingAi, setCheckingAi] = useState(false);
+  const [checkingAi, setCheckingAi] = useState(true);
+  const aiInitialized = useRef(false);
   const [matches, setMatches] = useState<Match[]>([]);
   const [sector, setSector] = useState('');
   const [location, setLocation] = useState('');
@@ -62,9 +64,9 @@ export default function App() {
     setBooting(true); setBootError(null);
     try {
       await api.connect();
-      const [saved, savedDrafts, companies, status] = await Promise.all([api.profile(), api.drafts(), api.startups(), api.aiStatus().catch(() => null)]);
+      const [saved, savedDrafts, companies] = await Promise.all([api.profile(), api.drafts(), api.startups()]);
       setProfile(saved); setDrafts(savedDrafts.drafts); setHasMoreDrafts(savedDrafts.drafts.length === 20);
-      setStartups(companies.startups); setAi(status); setExpired(false);
+      setStartups(companies.startups); setExpired(false);
       if (!initialized.current && saved) setForm(fromProfile(saved));
       initialized.current = true;
       if (newWorkspace) {
@@ -75,6 +77,11 @@ export default function App() {
     finally { setBooting(false); bootstrapping.current = false; }
   }, [report]);
   useEffect(() => { if (route.page !== 'home' && !initialized.current) void bootstrap(); }, [bootstrap, route.page]);
+  useEffect(() => {
+    if (route.page === 'home' || aiInitialized.current) return;
+    aiInitialized.current = true;
+    void checkAi();
+  }, [route.page]);
   useEffect(() => {
     const changed = () => { const next = readRoute(); setRoute(next); setGenerationError(null); setDraftError(null); if (next.page !== 'home' || !next.id) window.scrollTo({ top: 0 }); };
     window.addEventListener('hashchange', changed);
@@ -138,7 +145,8 @@ export default function App() {
   }
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setProfileError(null);
-    const input = toProfile(form);
+    const submitted = form;
+    const input = toProfile(submitted);
     if (!input.name || !input.headline || !input.skills.length) { setProfileError('Add your name, a short background, and at least one skill.'); return; }
     const groups = [input.skills, input.interests, input.targetRoles, input.preferredLocations, ...input.projects.map(p => p.skills)];
     if (groups.some(tags => tags.length > 30 || tags.some(tag => tag.length > 80))) { setProfileError('Use up to 30 items per field, with each item no longer than 80 characters.'); return; }
@@ -146,8 +154,8 @@ export default function App() {
     setSavingProfile(true);
     try {
       const saved = await api.saveProfile(input);
-      setProfile(saved); setForm(fromProfile(saved));
-      setNotice({ text: 'Profile saved. Your matches use these details.' }); navigate('matches');
+      setProfile(saved); setForm(current => profileFormAfterSave(current, submitted, saved));
+      setNotice({ text: 'Profile saved. Matches use the saved version of your details.' }); navigate('matches');
     } catch (error) { setProfileError(report(error)); }
     finally { setSavingProfile(false); }
   }
@@ -213,7 +221,7 @@ export default function App() {
   }
 
   const startup = route.id && route.page === 'matches' ? startups.find(s => s.id === route.id) : undefined;
-  const aiState = aiPresentation(ai, booting || checkingAi);
+  const aiState = aiPresentation(ai, checkingAi);
   let content;
   if (booting) content = <div className="loading-panel" role="status">Opening your workspace…</div>;
   else if (bootError) content = <EmptyState title="We could not open your workspace." action={<button className="button primary" onClick={() => void bootstrap(expired)}>Try again</button>}>{bootError}</EmptyState>;
@@ -238,7 +246,7 @@ export default function App() {
     <div className="workspace"><header className="topbar"><span className="small muted">Your outreach workspace</span><button className="ai-status" onClick={() => void checkAi()} disabled={booting || checkingAi} title="Check AI availability">{aiState.label}</button></header>
       <main id="main-content" tabIndex={-1}>
         {route.page !== 'drafts' && <section className="ai-studio" aria-labelledby="ai-studio-title"><div className="ai-studio-copy"><span className="eyebrow">An introduction grounded in your work</span><h2 id="ai-studio-title">Your experience. Their product. A specific introduction.</h2><p role="status">{aiState.message}</p><div className="tag-row"><Pill>Profile-based drafts</Pill><Pill>Review before copying</Pill><Pill>No emails sent</Pill></div></div><button className="button secondary" disabled={booting || checkingAi} onClick={() => void checkAi()}>{booting || checkingAi ? 'Checking…' : 'Check AI connection'}</button></section>}
-        <div className="demo-banner"><Pill tone="demo">Research sample</Pill><span>{startups.length} sourced companies with Indian operations or teams. Published addresses are not verified mailboxes. Nothing is sent.</span></div>
+        <div className="demo-banner"><Pill tone="demo">Research sample</Pill><span>{booting ? 'Loading company research…' : bootError ? 'Company research could not be loaded.' : `${startups.length} sourced companies with Indian operations or teams. Published addresses are not verified mailboxes. Nothing is sent.`}</span></div>
         {notice && <Notice kind={notice.kind ?? 'success'} action={<button className="text-button" onClick={() => setNotice(null)} aria-label="Dismiss notification">Dismiss</button>}>{notice.text}{notice.href && <> <a href={notice.href}>Open draft</a></>}</Notice>}
         {expired && <Notice kind="error" action={<button className="button secondary" onClick={() => void bootstrap(true)}>Start a new workspace</button>}>Your workspace session has expired. Your unsaved profile details remain on this page.</Notice>}
         {route.page === 'matches' && profile && profileDirty && <Notice action={<button className="button secondary" onClick={() => navigate('profile')}>Review profile changes</button>}>You have unsaved profile changes. Save them before creating a new draft.</Notice>}

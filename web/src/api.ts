@@ -1,4 +1,4 @@
-import type { AiStatus, Draft, Extraction, GenerationMode, Match, Profile, ProfileInput, Startup } from './model';
+import type { AiStatus, Draft, Extraction, GenerationMode, Match, Profile, ProfileInput, Startup } from './model.js';
 
 export class RequestError extends Error {
   constructor(public status: number, public code: string, message: string) { super(message); }
@@ -81,7 +81,7 @@ class ApiClient {
     if (filters.location) query.set('location', filters.location);
     return this.request<{ matches: Match[] }>(`/v1/matches?${query}`, { signal });
   }
-  aiStatus() { return this.request<AiStatus>('/v1/ai/status', {}, false); }
+  aiStatus() { return this.request<AiStatus>('/v1/ai/status', { signal: AbortSignal.timeout(10000) }, false); }
   drafts(offset = 0) { return this.request<{ drafts: Draft[] }>(`/v1/drafts?limit=20&offset=${offset}`); }
   draft(id: string, signal: AbortSignal) { return this.request<Draft>(`/v1/drafts/${encodeURIComponent(id)}`, { signal }); }
   createDraft(startupId: string, founderId: string, generationMode: GenerationMode, externalAiConsent = false, projectIndex?: number, profileUpdatedAt?: string) {
@@ -96,6 +96,7 @@ export const api = new ApiClient();
 export function errorMessage(error: unknown): string {
   if (error instanceof RequestError) {
     if (error.code === 'AI_CONSENT_REQUIRED') return error.message;
+    if (error.code === 'AI_INSUFFICIENT_EVIDENCE') return error.message;
     if (error.code === 'AI_INVALID_OUTPUT') return 'The AI draft did not pass our checks. Try again or use a template.';
     if (error.code === 'AI_TIMEOUT') return 'AI drafting took too long. Try again or use a template.';
     if (['AI_QUOTA_EXCEEDED', 'AI_CONTEXT_TOO_LARGE'].includes(error.code)) return error.message;

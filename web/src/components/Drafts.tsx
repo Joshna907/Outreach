@@ -3,6 +3,7 @@ import type { Draft, DraftEdit, Startup } from '../model';
 import { safeUrl } from '../model';
 import { EmptyState, Notice, PageHeading, Pill } from './ui';
 import { assessContact } from '../../../src/contact';
+import { templateFallbackMessage } from '../ai-presentation';
 
 export function DraftList({ drafts, startups, onOpen, onFind, hasMore, loadingMore, onMore }: {
   drafts: Draft[]; startups: Startup[]; onOpen: (id: string) => void; onFind: () => void;
@@ -50,7 +51,7 @@ export function DraftEditor({ draft, startup, edit, dirty, onEdit, onSave, savin
     <PageHeading eyebrow="Email draft" title="Make it sound like you.">Check every claim, edit the wording, and copy the email when you are happy with it. Nothing is sent from this app.</PageHeading>
     <div className="detail-grid editor-grid">
       <div className="stack">
-        {fallback && <Notice>This is a template draft because {fallback === 'invalid_output' ? 'the AI output did not pass our checks' : fallback === 'timeout' ? 'AI generation timed out' : fallback === 'busy' ? 'AI was busy' : 'AI was unavailable'}. It is not AI-written.</Notice>}
+        {fallback && <Notice>{templateFallbackMessage(fallback)}</Notice>}
         {archived && <Notice action={<button className="button secondary" disabled={saving} onClick={onArchive}>Restore draft</button>}>This draft is archived. Restore it to make changes.</Notice>}
         <form className="panel email-panel" onSubmit={event => { event.preventDefault(); onSave(); }}>
           <div className="email-meta"><div><span className="small muted">To</span><strong>{founder?.name ?? 'Selected founder'}</strong><span className="small muted">{startup?.name ?? 'Selected startup'}</span></div><Pill tone={edit.reviewed ? 'positive' : ''}>{archived ? 'Archived' : edit.reviewed ? 'Reviewed' : 'Needs review'}</Pill></div>
