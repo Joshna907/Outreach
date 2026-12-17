@@ -1,0 +1,67 @@
+{
+  "checkedAt": "2026-12-17T12:28:33.737Z",
+  "input": "Generated image-only fictional résumé; no text layer or personal data.",
+  "extraction": {
+    "status": 200,
+    "text": "Demo Candidate\n\nBackend developer.\n\nSkills: TypeScript, Node.js, PostgreSQL\nBuilt a task queue using Node. js.",
+    "pages": 1,
+    "ocrPages": 1,
+    "ocrConfidence": 87,
+    "suggestedProfile": {
+      "name": "Demo Candidate",
+      "headline": null,
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "interests": [],
+      "targetRoles": [],
+      "preferredLocations": [],
+      "projects": []
+    },
+    "fieldEvidence": [
+      {
+        "field": "name",
+        "value": "Demo Candidate",
+        "excerpt": "Demo Candidate"
+      },
+      {
+        "field": "skills",
+        "value": "TypeScript",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      },
+      {
+        "field": "skills",
+        "value": "Node.js",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      },
+      {
+        "field": "skills",
+        "value": "PostgreSQL",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      }
+    ],
+    "fieldsToReview": [
+      "name",
+      "headline",
+      "skills",
+      "interests",
+      "targetRoles",
+      "preferredLocations",
+      "projects"
+    ],
+    "requiresReview": true,
+    "profileSaved": false,
+    "method": "pdf-ocr-and-rules",
+    "warnings": [
+      "English OCR was used for image-only pages. Names, punctuation, numbers, columns and skill spellings may be wrong. Check every extracted detail before saving.",
+      "Review the text against your resume. Columns, tables, and unusual fonts may affect reading order.",
+      "Name and skills are tentative rule-based suggestions, not verified facts. Skill mentions do not prove proficiency.",
+      "Headline, career preferences, and projects must be completed by you. Nothing has been saved to your profile."
+    ]
+  },
+  "noAutomaticProfileSave": true,
+  "invalidFileRejected": true,
+  "cleanupStatus": 204
+}
