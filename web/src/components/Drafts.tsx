@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Draft, DraftEdit, Startup } from '../model';
 import { safeUrl } from '../model';
 import { EmptyState, Notice, PageHeading, Pill } from './ui';
+import { assessContact } from '../../../src/contact';
 
 export function DraftList({ drafts, startups, onOpen, onFind, hasMore, loadingMore, onMore }: {
   drafts: Draft[]; startups: Startup[]; onOpen: (id: string) => void; onFind: () => void;
@@ -54,6 +55,7 @@ export function DraftEditor({ draft, startup, edit, dirty, onEdit, onSave, savin
         <form className="panel email-panel" onSubmit={event => { event.preventDefault(); onSave(); }}>
           <div className="email-meta"><div><span className="small muted">To</span><strong>{founder?.name ?? 'Selected founder'}</strong><span className="small muted">{startup?.name ?? 'Selected startup'}</span></div><Pill tone={edit.reviewed ? 'positive' : ''}>{archived ? 'Archived' : edit.reviewed ? 'Reviewed' : 'Needs review'}</Pill></div>
           <p className="help">{draft.recipientEmail ? `${draft.recipientEmail} · mailbox not checked` : 'No supported email address found in reviewed sources. You can still prepare a draft.'}</p>
+          {founder && <p className="help"><strong>{assessContact(founder).label}.</strong> {assessContact(founder).guidance}</p>}
           <div className="draft-quality"><span>{edit.body.trim().split(/\s+/).filter(Boolean).length} words</span><span>{draft.generation?.provider === 'groq' ? 'GPT-OSS · Groq' : draft.generator === 'ai' ? 'AI-assisted' : 'Template'}</span><span>{draft.evidence.length} evidence inputs</span></div>
           <fieldset disabled={archived || saving} className="editor-fields">
             <label className="field"><span>Subject</span><input required maxLength={200} value={edit.subject} onChange={event => changeText('subject', event.target.value)} /></label>
@@ -67,7 +69,7 @@ export function DraftEditor({ draft, startup, edit, dirty, onEdit, onSave, savin
         </form>
       </div>
       <aside className="stack detail-aside">
-        <section className="panel"><h2>How this was written</h2><Pill>{draft.generator === 'ai' ? 'AI-assisted draft' : 'Template draft'}</Pill><p className="muted">{draft.generator === 'ai' ? 'AI assisted this draft using the recorded inputs. Current generation selects exact source excerpts and a proposed next step; older drafts may use the previous writing method. Review every claim.' : 'This draft uses your profile and the startup details in a fixed structure.'}</p>{draft.selectedProject && <p className="help">Selected project: <strong>{draft.selectedProject.name}</strong></p>}<p className="help">Saved drafts keep the profile details used when they were created.</p></section>
+        <section className="panel"><h2>How this was written</h2><Pill>{draft.generator === 'ai' ? 'AI-assisted draft' : 'Template draft'}</Pill><p className="muted">{draft.generator === 'ai' ? draft.generation?.groundingMode === 'extractive-v2' ? 'AI selected exact source excerpts. The app chose a bounded future-work suggestion from reviewed rules. Review the connection and every claim.' : 'AI assisted this draft using the recorded inputs and an earlier writing method. Review every claim.' : 'This draft uses your profile and the startup details in a fixed structure.'}</p>{draft.selectedProject && <p className="help">Selected project: <strong>{draft.selectedProject.name}</strong></p>}<p className="help">Saved drafts keep the profile details used when they were created.</p></section>
         <section className="panel"><h2>Evidence used</h2><p className="help">Original inputs, not verification of any edits you make.</p><ul className="evidence-list">{draft.evidence.map((evidence, index) => <li key={index}><span className="small evidence-label">{evidence.kind === 'profile' ? 'Your profile' : 'Company context'}</span><p>{evidence.text}</p>{safeUrl(evidence.sourceUrl) && <a className="small" href={safeUrl(evidence.sourceUrl)} target="_blank" rel="noreferrer">View source</a>}</li>)}</ul></section>
         <section className="panel"><h2>Before you use it</h2><ul className="review-list">{warnings.map(warning => <li key={warning}>{warning}</li>)}</ul></section>
         {!archived && <button className="text-button archive-button" disabled={dirty || saving} onClick={onArchive}>Archive draft</button>}

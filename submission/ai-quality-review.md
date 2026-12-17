@@ -1,5 +1,7 @@
 # Real-model quality review
 
+For the six-background evaluation of the **current** extractive protocol, see [current-ai-quality-review.md](current-ai-quality-review.md). The remainder of this file records the retired protocol.
+
 > Historical record of the retired free-text protocol. The current extractive protocol selects exact evidence spans and a future-experiment action; this five-case run does not validate it. Current adversarial/API checks are in `tests/grounding-projects.test.ts`. One real-Groq end-to-end check of the extractive protocol passed on 17 December 2026 without fallback (844 ms generation); see `verification.json`. Broader writing-quality evaluation remains pending.
 
 Checked: 2026-12-16T15:02:23.679Z

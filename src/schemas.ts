@@ -90,7 +90,7 @@ export type Draft = {
   status: 'draft' | 'reviewed' | 'archived';
   generator: 'template' | 'ai';
   generation?: {
-    groundingMode?: 'extractive-v1';
+    groundingMode?: 'extractive-v1' | 'extractive-v2';
     requestedMode: import('./ai.js').GenerationMode;
     provider: 'template' | 'groq' | 'legacy';
     model: string | null;

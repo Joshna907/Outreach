@@ -1,0 +1,359 @@
+{
+  "checkedAt": "2026-12-17T04:12:08.573Z",
+  "model": "openai/gpt-oss-20b",
+  "sendingEnabled": false,
+  "note": "Six fictional backgrounds, including untagged projects, no project, nontechnical work and a deliberately weak fit. Strict AI only. Shared persistent quota ledger retained. Exact quotes establish provenance, not semantic relevance. Inspect every output.",
+  "results": [
+    {
+      "company": "Appsmith",
+      "project": "Accessible Forms",
+      "accepted": true,
+      "elapsedMs": 2055,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 1",
+        "headline": "I build accessible frontend tools with React and TypeScript.",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Frontend Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:04:33.011Z",
+        "projects": [
+          {
+            "name": "Accessible Forms",
+            "summary": "Built a React form builder with keyboard navigation and inline validation.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Accessible Forms for Appsmith",
+      "body": "Hi Abhishek Nayak,\n\nI'm Sample Candidate 1. I build accessible frontend tools with React and TypeScript.\n\nYour work on \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\" caught my attention.\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\".\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nSample Candidate 1",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 2055,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build accessible frontend tools with React and TypeScript.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Appsmith provides an open-source platform for internal applications, dashboards and workflows connected to databases and APIs.",
+          "sourceUrl": "https://www.appsmith.com/about-us"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Accessible Forms: Built a React form builder with keyboard navigation and inline validation.",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "SigNoz",
+      "project": "Trace Lab",
+      "accepted": true,
+      "elapsedMs": 109734,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 2",
+        "headline": "I build small Go services and experiment with observability.",
+        "skills": [
+          "Go",
+          "OpenTelemetry"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Backend Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:08:20.628Z",
+        "projects": [
+          {
+            "name": "Trace Lab",
+            "summary": "Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Trace Lab for SigNoz",
+      "body": "Hi Pranay Prateek,\n\nI'm Sample Candidate 2. I build small Go services and experiment with observability.\n\nYour work on \"SigNoz builds open-source observability software that brings application logs, metrics and distributed traces together.\" caught my attention.\n\nOne project I could discuss is Trace Lab: \"Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"SigNoz builds open-source observability software that brings application logs, metrics and distributed traces together.\".\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at SigNoz?\n\nBest,\nSample Candidate 2",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 6805,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build small Go services and experiment with observability.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "SigNoz builds open-source observability software that brings application logs, metrics and distributed traces together.",
+          "sourceUrl": "https://signoz.io/about-us/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Trace Lab: Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.",
+          "sourceUrl": null
+        }
+      ],
+      "previousAttempt": {
+        "company": "SigNoz",
+        "project": "Trace Lab",
+        "accepted": false,
+        "elapsedMs": 3152,
+        "error": "The backend AI service is unavailable. Try again shortly or choose template mode."
+      }
+    },
+    {
+      "company": "Sarvam AI",
+      "project": "Speech Evaluation",
+      "accepted": true,
+      "elapsedMs": 63838,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 3",
+        "headline": "I study machine learning and evaluate speech tools in Python.",
+        "skills": [
+          "Python"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "ML Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:04:38.343Z",
+        "projects": [
+          {
+            "name": "Speech Evaluation",
+            "summary": "Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Speech Evaluation for Sarvam AI",
+      "body": "Hi Pratyush Kumar,\n\nI'm Sample Candidate 3. I study machine learning and evaluate speech tools in Python.\n\nYour work on \"Sarvam AI develops Indian-language AI models and developer interfaces for speech, translation and conversational applications.\" caught my attention.\n\nOne project I could discuss is Speech Evaluation: \"Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"Sarvam AI develops Indian-language AI models and developer interfaces for speech, translation and conversational applications.\".\n\nWould you be open to a brief conversation about whether my background could fit ML Engineer work at Sarvam AI?\n\nBest,\nSample Candidate 3",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1663,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I study machine learning and evaluate speech tools in Python.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Sarvam AI develops Indian-language AI models and developer interfaces for speech, translation and conversational applications.",
+          "sourceUrl": "https://www.sarvam.ai/about-us"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Speech Evaluation: Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "Rocketlane",
+      "project": "Onboarding Tracker",
+      "accepted": true,
+      "elapsedMs": 60591,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 4",
+        "headline": "I coordinate volunteer onboarding and organise work in spreadsheets.",
+        "skills": [
+          "Spreadsheets"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Operations"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:05:42.183Z",
+        "projects": [
+          {
+            "name": "Onboarding Tracker",
+            "summary": "Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Onboarding Tracker for Rocketlane",
+      "body": "Hi Srikrishnan Ganesan,\n\nI'm Sample Candidate 4. I coordinate volunteer onboarding and organise work in spreadsheets.\n\nYour work on \"software for professional-services delivery, customer onboarding and collaboration across projects and client teams\" caught my attention.\n\nOne project I could discuss is Onboarding Tracker: \"Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.\"\n\nI would be interested in evaluating whether a similar approach could support \"software for professional-services delivery, customer onboarding and collaboration across projects and client teams\".\n\nWould you be open to a brief conversation about whether my background could fit Operations work at Rocketlane?\n\nBest,\nSample Candidate 4",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1213,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I coordinate volunteer onboarding and organise work in spreadsheets.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Rocketlane builds software for professional-services delivery, customer onboarding and collaboration across projects and client teams.",
+          "sourceUrl": "https://www.rocketlane.com/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Onboarding Tracker: Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.",
+          "sourceUrl": null
+        }
+      ]
+    },
+    {
+      "company": "Chatwoot",
+      "accepted": true,
+      "elapsedMs": 56457,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 5",
+        "headline": "I work in customer support and am learning how shared inbox tools organise conversations.",
+        "skills": [
+          "Customer Support"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Customer Support"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:10:10.367Z",
+        "projects": []
+      },
+      "subject": "A possible contribution to Chatwoot",
+      "body": "Hi Pranav Raj,\n\nI'm Sample Candidate 5. \n\nYour work on \"Chatwoot brings customer conversations from live chat, email and other channels into an open-source support workspace.\" caught my attention.\n\nA detail from my background: \"I work in customer support and am learning how shared inbox tools organise conversations.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"Chatwoot brings customer conversations from live chat, email and other channels into an open-source support workspace.\".\n\nWould you be open to a brief conversation about whether my background could fit Customer Support work at Chatwoot?\n\nBest,\nSample Candidate 5",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1138,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I work in customer support and am learning how shared inbox tools organise conversations.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Chatwoot brings customer conversations from live chat, email and other channels into an open-source support workspace.",
+          "sourceUrl": "https://www.chatwoot.com/team"
+        }
+      ],
+      "previousAttempt": {
+        "company": "Chatwoot",
+        "accepted": false,
+        "elapsedMs": 60366,
+        "error": "The shared AI allowance is temporarily exhausted. Try again in 141 seconds, or choose template mode."
+      }
+    },
+    {
+      "company": "SigNoz",
+      "project": "Poster Study",
+      "accepted": true,
+      "elapsedMs": 61259,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 6",
+        "headline": "I am a student designer focused on typography and event posters.",
+        "skills": [
+          "Figma"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Designer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:11:07.314Z",
+        "projects": [
+          {
+            "name": "Poster Study",
+            "summary": "Designed a collection of event posters in Figma for a student art club.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Poster Study for SigNoz",
+      "body": "Hi Pranay Prateek,\n\nI'm Sample Candidate 6. I am a student designer focused on typography and event posters.\n\nYour work on \"open-source observability software that brings application logs, metrics and distributed traces together\" caught my attention.\n\nOne project I could discuss is Poster Study: \"Designed a collection of event posters in Figma for a student art club.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"open-source observability software that brings application logs, metrics and distributed traces together\".\n\nWould you be open to a brief conversation about whether my background could fit Designer work at SigNoz?\n\nBest,\nSample Candidate 6",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1579,
+        "groundingMode": "extractive-v1"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I am a student designer focused on typography and event posters.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "SigNoz builds open-source observability software that brings application logs, metrics and distributed traces together.",
+          "sourceUrl": "https://signoz.io/about-us/"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Poster Study: Designed a collection of event posters in Figma for a student art club.",
+          "sourceUrl": null
+        }
+      ],
+      "previousAttempt": {
+        "company": "SigNoz",
+        "project": "Poster Study",
+        "accepted": false,
+        "elapsedMs": 169,
+        "error": "The shared AI allowance is temporarily exhausted. Try again in 140 seconds, or choose template mode."
+      }
+    }
+  ]
+}

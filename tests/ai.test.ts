@@ -46,6 +46,7 @@ test('AI result uses structured input, is labelled, and saves provenance and edi
     const supplied = JSON.parse(body.messages.at(-1).content);
     assert.equal(supplied.companyName, 'Demo Payments');
     assert.equal(supplied.facts.find((fact: { id: string }) => fact.id === 'F3').text, 'Task Queue: Built a queue for a personal project.');
+    assert.equal(supplied.facts.find((fact: { id: string }) => fact.id === 'F3').quoteText, 'Built a queue for a personal project.');
     assert.equal(supplied.matchReasons, undefined);
     assert.deepEqual(supplied.allowedProfileFactIds, ['F3']);
     assert.equal(supplied.recipientEmail, undefined);
@@ -66,7 +67,8 @@ test('AI result uses structured input, is labelled, and saves provenance and edi
   assert.deepEqual(saved.generation, draft.generation);
   assert.ok(saved.body.includes(email.companyQuote));
   assert.ok(saved.body.includes(email.profileQuote));
-  assert.ok(saved.body.includes('prototyping a small experiment'));
+  assert.ok(saved.body.includes('standalone payment-event simulation'));
+  assert.equal(saved.body.split(email.companyQuote).length - 1, 1);
   assert.match(saved.body, /Would you be open.*\?/);
   assert.ok(saved.body.endsWith('Best,\nTest Candidate'));
 });
@@ -128,7 +130,7 @@ test('backend assembles grounded subject/opening from AI-selected source excerpt
   assert.equal(response.statusCode, 201, response.body);
   const draft = response.json();
   assert.equal(draft.subject, 'Task Queue for Demo Payments');
-  assert.ok(draft.body.includes('Your work on "payment workflow tools" caught my attention.'));
+  assert.ok(draft.body.includes('I was interested in this part of Demo Payments\'s product: "payment workflow tools"'));
   assert.ok(draft.body.includes(email.profileQuote));
   assert.equal(draft.generation.provider, 'groq');
   assert.equal((await app.inject({ method: 'POST', url: '/v1/drafts/browser-ai', payload: {} })).statusCode, 404);

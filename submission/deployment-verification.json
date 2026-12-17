@@ -1,0 +1,359 @@
+{
+  "checkedAt": "2026-12-17T04:12:23.544Z",
+  "origin": "https://outreach-or8o.onrender.com",
+  "sendingEnabled": false,
+  "checks": [
+    "Fresh cookie workspace, same-origin POST, Secure/HttpOnly cookie",
+    "Adding acceptable roles/locations preserves Appsmith score",
+    "Explicit untagged project retained in labelled template",
+    "Edit, review, save and reopen via independent HTTP request",
+    "Separate workspace cannot read draft",
+    "Real deployed AI-only generation with no fallback"
+  ],
+  "health": {
+    "status": "ok",
+    "dataset": "researched",
+    "drafting": "groq-with-template-fallback",
+    "sendingEnabled": false
+  },
+  "aiStatus": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-20b",
+    "available": true,
+    "reason": null
+  },
+  "aiAttempts": [
+    {
+      "status": 201
+    }
+  ],
+  "strictAi": {
+    "status": 201,
+    "result": {
+      "id": "9721ddb6-f059-4d94-97d1-73bec3c18407",
+      "startupId": "appsmith",
+      "founderId": "abhishek-nayak",
+      "selectedProject": {
+        "index": 0,
+        "name": "Accessible Forms",
+        "profileUpdatedAt": "2026-12-17T04:14:05.589Z"
+      },
+      "subject": "Accessible Forms for Appsmith",
+      "body": "Hi Abhishek Nayak,\n\nI'm Deployment QA. I build accessible frontend interfaces with React and TypeScript.\n\nYour work on \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\" caught my attention.\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\".\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nDeployment QA",
+      "status": "draft",
+      "generator": "ai",
+      "isDemo": false,
+      "recipientEmail": null,
+      "emailStatus": "unknown",
+      "mailboxStatus": "not_checked",
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I build accessible frontend interfaces with React and TypeScript.",
+          "sourceUrl": null
+        },
+        {
+          "id": "F2",
+          "kind": "startup",
+          "text": "Appsmith provides an open-source platform for internal applications, dashboards and workflows connected to databases and APIs.",
+          "sourceUrl": "https://www.appsmith.com/about-us"
+        },
+        {
+          "id": "F3",
+          "kind": "profile",
+          "text": "Accessible Forms: Built a React form builder with keyboard navigation and inline validation.",
+          "sourceUrl": null
+        }
+      ],
+      "warnings": [
+        "No mailbox deliverability check has been performed. No email will be sent.",
+        "Reviewed official About/community pages. No attributable professional founder address retained; no inferred pattern or broker unlock used.",
+        "Founder email has not been discovered.",
+        "AI selected verbatim evidence and a future experiment. Historical statements come from your reviewed inputs; review every claim and the proposed connection before using.",
+        "Source excerpts establish provenance, not independent verification of your experience. User edits are not automatically grounded.",
+        "Generated through Groq hosted inference with your consent. Free-plan rate limits apply."
+      ],
+      "createdAt": "2026-12-17T04:14:24.168Z",
+      "updatedAt": "2026-12-17T04:14:24.168Z",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 635,
+        "groundingMode": "extractive-v1"
+      }
+    }
+  },
+  "research": {
+    "checkedAt": "2026-12-17T02:59:51.797Z",
+    "method": "Basic syntax check and DNS MX lookup only. MX proves domain mail routing, not mailbox existence, ownership or deliverability. No SMTP probing and no emails sent.",
+    "summary": {
+      "companies": 10,
+      "founders": 12,
+      "publishedAddresses": 5,
+      "mxFoundAddresses": 5,
+      "mailboxVerified": 0,
+      "uniqueMailDomains": 3,
+      "paidApiCostUsd": 0
+    },
+    "results": [
+      {
+        "companyId": "signoz",
+        "founderId": "pranay-prateek",
+        "founder": "Pranay Prateek",
+        "email": "pranay@signoz.io",
+        "addressEvidence": "published",
+        "source": "https://signoz.io/about-us/",
+        "syntaxValid": true,
+        "domain": "signoz.io",
+        "domainCheck": {
+          "status": "mx_found",
+          "records": [
+            {
+              "priority": 10,
+              "exchange": "aspmx2.googlemail.com."
+            },
+            {
+              "priority": 5,
+              "exchange": "alt2.aspmx.l.google.com."
+            },
+            {
+              "priority": 5,
+              "exchange": "alt1.aspmx.l.google.com."
+            },
+            {
+              "priority": 10,
+              "exchange": "aspmx3.googlemail.com."
+            },
+            {
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
+            }
+          ],
+          "transport": "DNS-over-HTTPS",
+          "resolver": "https://dns.google/resolve?name=signoz.io&type=MX",
+          "directDnsError": "ECONNREFUSED"
+        },
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "appsmith",
+        "founderId": "abhishek-nayak",
+        "founder": "Abhishek Nayak",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "tooljet",
+        "founderId": "navaneeth-kalathil",
+        "founder": "Navaneeth Padanna Kalathil",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "chatwoot",
+        "founderId": "pranav-raj",
+        "founder": "Pranav Raj",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "sarvam",
+        "founderId": "pratyush-kumar",
+        "founder": "Pratyush Kumar",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "rocketlane",
+        "founderId": "srikrishnan-ganesan",
+        "founder": "Srikrishnan Ganesan",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "famapp",
+        "founderId": "sambhav-jain",
+        "founder": "Sambhav Jain",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "juspay",
+        "founderId": "vimal-kumar",
+        "founder": "Vimal Kumar",
+        "email": null,
+        "addressEvidence": "unknown",
+        "source": null,
+        "syntaxValid": null,
+        "domain": null,
+        "domainCheck": null,
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "razorpay",
+        "founderId": "shashank-kumar",
+        "founder": "Shashank Kumar",
+        "email": "shashank@razorpay.com",
+        "addressEvidence": "published",
+        "source": "https://shashankkr.com/",
+        "syntaxValid": true,
+        "domain": "razorpay.com",
+        "domainCheck": {
+          "status": "mx_found",
+          "records": [
+            {
+              "priority": 5,
+              "exchange": "alt2.aspmx.l.google.com."
+            },
+            {
+              "priority": 5,
+              "exchange": "alt1.aspmx.l.google.com."
+            },
+            {
+              "priority": 10,
+              "exchange": "alt3.aspmx.l.google.com."
+            },
+            {
+              "priority": 10,
+              "exchange": "alt4.aspmx.l.google.com."
+            },
+            {
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
+            }
+          ],
+          "transport": "DNS-over-HTTPS",
+          "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
+          "directDnsError": "ECONNREFUSED"
+        },
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "razorpay",
+        "founderId": "harshil-mathur",
+        "founder": "Harshil Mathur",
+        "email": "harshil@razorpay.com",
+        "addressEvidence": "published",
+        "source": "https://who.is/whois/razorpay.com",
+        "syntaxValid": true,
+        "domain": "razorpay.com",
+        "domainCheck": {
+          "status": "mx_found",
+          "records": [
+            {
+              "priority": 5,
+              "exchange": "alt2.aspmx.l.google.com."
+            },
+            {
+              "priority": 5,
+              "exchange": "alt1.aspmx.l.google.com."
+            },
+            {
+              "priority": 10,
+              "exchange": "alt3.aspmx.l.google.com."
+            },
+            {
+              "priority": 10,
+              "exchange": "alt4.aspmx.l.google.com."
+            },
+            {
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
+            }
+          ],
+          "transport": "DNS-over-HTTPS",
+          "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
+          "directDnsError": "ECONNREFUSED"
+        },
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "zepto",
+        "founderId": "aadit-palicha",
+        "founder": "Aadit Palicha",
+        "email": "aadit@zeptonow.com",
+        "addressEvidence": "published",
+        "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+        "syntaxValid": true,
+        "domain": "zeptonow.com",
+        "domainCheck": {
+          "status": "mx_found",
+          "records": [
+            {
+              "priority": 1,
+              "exchange": "smtp.google.com."
+            }
+          ],
+          "transport": "DNS-over-HTTPS",
+          "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
+          "directDnsError": "ECONNREFUSED"
+        },
+        "mailboxStatus": "not_checked"
+      },
+      {
+        "companyId": "zepto",
+        "founderId": "kaivalya-vohra",
+        "founder": "Kaivalya Vohra",
+        "email": "kaivalya@zeptonow.com",
+        "addressEvidence": "published",
+        "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+        "syntaxValid": true,
+        "domain": "zeptonow.com",
+        "domainCheck": {
+          "status": "mx_found",
+          "records": [
+            {
+              "priority": 1,
+              "exchange": "smtp.google.com."
+            }
+          ],
+          "transport": "DNS-over-HTTPS",
+          "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
+          "directDnsError": "ECONNREFUSED"
+        },
+        "mailboxStatus": "not_checked"
+      }
+    ]
+  },
+  "cleanup": [
+    {
+      "status": 204
+    },
+    {
+      "status": 204
+    }
+  ]
+}

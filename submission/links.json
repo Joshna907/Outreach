@@ -5,6 +5,6 @@
   "documentAccess": "Anyone with the link: Viewer",
   "submitted": false,
   "documentNeedsUpdate": false,
-  "documentVerification": "Rewritten 17 December 2026 with all nine required headings in order; saved to Drive and exported back for comparison. Share dialog confirms Anyone with the link: Viewer. An anonymous browser session was not independently tested.",
-  "deploymentNeedsUpdate": "Deploy the current Groq/Turso revision, including persistent shared inference budgets; verify production separately."
+  "documentVerification": "Updated 17 December 2026 with extractive-v2, five positive real-Groq evaluations, weak-fit rejection and measured contact checks. Three exact paragraph replacements were verified in copied document text; all nine required headings remain and Saved to Drive was observed. Share control reports anyone with the link, no sign-in required. Anonymous access was not independently tested.",
+  "deploymentNeedsUpdate": "The prior Groq/Turso revision passed public API checks, including strict Groq generation. Deploy the extractive-v2 revision for concrete suggestions, weak-fit gating, historical-contact warnings and refreshed verification evidence. deployment-verification.json records the earlier live revision, not these new changes."
 }

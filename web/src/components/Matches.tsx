@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { AiStatus, GenerationMode, Match, Startup, Profile } from '../model';
 import { safeUrl } from '../model';
 import { EmptyState, Notice, PageHeading, Pill } from './ui';
+import { contributionFor } from '../../../src/contribution';
+import { assessContact } from '../../../src/contact';
 
 type Props = {
   matches: Match[]; startups: Startup[]; loading: boolean; error: string | null; onRetry: () => void;
@@ -44,6 +46,7 @@ export function StartupDetail({ startup, match, ai, mode, setMode, onBack, onCre
   const [consent, setConsent] = useState(false);
   const [projectChoice, setProjectChoice] = useState(profile?.projects.length ? String(match?.projectEvidence[0]?.index ?? 0) : '');
   const selectedProject = projectChoice === '' ? undefined : profile?.projects[Number(projectChoice)];
+  const contribution = profile ? contributionFor(profile, startup, selectedProject ? Number(projectChoice) : undefined) : null;
   const prepare = (founderId: string, override?: GenerationMode, allowAi?: boolean) => onCreate(founderId, override, allowAi, selectedProject ? Number(projectChoice) : undefined);
   const website = !startup.isDemo ? safeUrl(startup.website) : undefined;
   return <>
@@ -55,15 +58,18 @@ export function StartupDetail({ startup, match, ai, mode, setMode, onBack, onCre
         <section className="panel"><div className="section-heading"><div><h2>People to reach out to</h2><p className="muted">Choose a founder to prepare an editable email.</p></div></div>
           {profile && profile.projects.length > 0 ? <div className="stack"><label className="field"><span>Project to feature</span><select value={projectChoice} disabled={!!generating} onChange={event => setProjectChoice(event.target.value)}>{profile.projects.map((project, index) => <option key={index} value={index}>{project.name}</option>)}</select></label>{selectedProject && <div><p><strong>{selectedProject.name}</strong></p><p className="help">{selectedProject.summary}</p><p className="help">This project will be used even if it has no skill tags. Review its summary before sharing it with AI.</p></div>}</div> : <p className="help">No saved projects yet. This draft will use your reviewed background. Add a project to make the connection more concrete.</p>}
           <label className="field mode-field"><span>Drafting mode</span><select value={mode} disabled={!!generating} onChange={event => setMode(event.target.value as GenerationMode)}><option value="auto">Automatic — AI with template fallback</option><option value="ai">AI only</option><option value="template">Template only</option></select></label>
-          {ai && !ai.available && <p className="help">AI is currently unavailable. Automatic mode can still create a clearly labelled template draft.</p>}
-          {ai?.provider === 'groq' && <label className="checkbox-row"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /><span>Allow selected headline and project text to be processed by Groq hosted AI. My name, contact details and PDF are not deliberately sent. I will remove private details from these fields. Free-plan rate limits apply.</span></label>}
+          {mode !== 'template' && !contribution && <Notice>There is not enough evidence for a useful project/company connection yet. Choose another project or add a factual example. You can explicitly choose Template only to prepare an introduction without a suggested contribution.</Notice>}
+          {mode !== 'template' && contribution && <p className="help"><strong>Possible starting point:</strong> {contribution}. This is a proposal to review, not a confirmed company need.</p>}
+          {mode !== 'template' && contribution && ai && !ai.available && <p className="help">AI is currently unavailable. Automatic mode can still create a clearly labelled template draft.</p>}
+          {mode !== 'template' && ai?.provider === 'groq' && <label className="checkbox-row"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} /><span>Allow selected headline and project text to be processed by Groq hosted AI. My name, contact details and PDF are not deliberately sent. I will remove private details from these fields. Free-plan rate limits apply.</span></label>}
           <div className="founder-list">{startup.founders.map(founder => <article className="founder-card" key={founder.id}>
             <div className="founder-heading"><div><h3>{founder.name}</h3><p className="small muted">Founder · {startup.name}</p></div>{startup.isDemo && <Pill tone="demo">Sample person</Pill>}</div>
-            <dl className="contact-facts"><div><dt>Email</dt><dd>{founder.email ?? 'Not found in reviewed sources'}</dd></div><div><dt>Address evidence</dt><dd>{founder.emailStatus === 'published' ? 'Published in a source' : founder.emailStatus === 'inferred' ? 'Inferred — not confirmed' : 'No evidence recorded'}</dd></div><div><dt>Mailbox check</dt><dd>Not checked</dd></div></dl>
+            <dl className="contact-facts"><div><dt>Email</dt><dd>{founder.email ?? 'Not found in reviewed sources'}</dd></div><div><dt>Address evidence</dt><dd>{assessContact(founder).label}</dd></div><div><dt>Mailbox check</dt><dd>Not checked</dd></div></dl>
+            <p className="help">{assessContact(founder).guidance}</p>
             {founder.emailNote && <p className="help">{founder.emailNote}</p>}
             {safeUrl(founder.emailSource) && <a href={safeUrl(founder.emailSource)} target="_blank" rel="noreferrer">View email source</a>}
             {generationError?.founderId === founder.id && <Notice kind="error" action={<button className="button secondary" disabled={!!generating || profileDirty} onClick={() => prepare(founder.id, 'template')}>Use a template instead</button>}>{generationError.message}</Notice>}
-            <button className="button primary" disabled={!!generating || profileDirty} onClick={() => prepare(founder.id, undefined, consent)} aria-label={`Create email draft for ${founder.name}`}>{generating === founder.id ? 'Preparing your draft…' : 'Create email draft'}</button>
+            <button className="button primary" disabled={!!generating || profileDirty || (mode !== 'template' && !contribution)} onClick={() => prepare(founder.id, undefined, consent)} aria-label={`Create email draft for ${founder.name}`}>{generating === founder.id ? 'Preparing your draft…' : 'Create email draft'}</button>
           </article>)}</div>
           <p className="help">Nothing is sent. You will review the draft before copying it.</p>
         </section>

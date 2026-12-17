@@ -1,188 +1,368 @@
 {
-  "checkedAt": "2026-12-16T15:02:23.679Z",
+  "checkedAt": "2026-12-17T04:26:01.075Z",
   "model": "openai/gpt-oss-20b",
   "sendingEnabled": false,
-  "note": "Real-model outputs with fictional candidates. Lexical connection signals are screening aids, not a human quality score. Inspect every output.",
+  "note": "Extractive-v2. Five positive fictional backgrounds and one expected insufficient-evidence rejection before inference. Strict AI only. Shared persistent quota ledger retained. Exact quotes establish provenance, not semantic relevance. Server supplies bounded future-work suggestions. Inspect every output.",
   "results": [
     {
-      "company": "Razorpay",
-      "project": "Webhook Replay",
+      "company": "Appsmith",
+      "project": "Accessible Forms",
       "accepted": true,
-      "elapsedMs": 687,
-      "projectQuoted": true,
-      "specificConnectionSignal": true,
-      "subject": "Webhook replay for Razorpay payment products",
-      "body": "Hi Shashank Kumar,\n\nI'm Sample Candidate 1. I build personal software projects and am looking for a backend engineering internship.\n\nYour work on payment acceptance and business payment products interests me because I enjoy building reliable backend systems.\n\nOne relevant project is Webhook Replay: Built a local webhook receiver with idempotent handlers and a replay queue.\n\nI would be interested in exploring how my webhook replay experience could enhance Razorpay’s payment processing reliability by ensuring idempotent transaction handling and efficient replay queues.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Razorpay?\n\nBest,\nSample Candidate 1",
+      "elapsedMs": 952,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 1",
+        "headline": "I build accessible frontend tools with React and TypeScript.",
+        "skills": [
+          "React",
+          "TypeScript"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Frontend Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:18:06.545Z",
+        "projects": [
+          {
+            "name": "Accessible Forms",
+            "summary": "Built a React form builder with keyboard navigation and inline validation.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Accessible Forms for Appsmith",
+      "body": "Hi Abhishek Nayak,\n\nI'm Sample Candidate 1. I build accessible frontend tools with React and TypeScript.\n\nI was interested in this part of Appsmith's product: \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\"\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nAs a starting point, I could build a small form-flow demo with keyboard navigation and validation, using dummy data, then review where users get stuck. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nSample Candidate 1",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 952,
+        "groundingMode": "extractive-v2"
+      },
       "evidence": [
         {
           "id": "F1",
           "kind": "profile",
-          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "text": "I build accessible frontend tools with React and TypeScript.",
           "sourceUrl": null
         },
         {
           "id": "F2",
           "kind": "startup",
-          "text": "Razorpay provides payment acceptance and business payment products for companies in India.",
-          "sourceUrl": "https://razorpay.com/"
+          "text": "Appsmith provides an open-source platform for internal applications, dashboards and workflows connected to databases and APIs.",
+          "sourceUrl": "https://www.appsmith.com/about-us"
         },
         {
           "id": "F3",
           "kind": "profile",
-          "text": "Webhook Replay: Built a local webhook receiver with idempotent handlers and a replay queue.",
-          "sourceUrl": null
-        },
-        {
-          "id": "F4",
-          "kind": "profile",
-          "text": "Candidate skills: Node.js",
+          "text": "Accessible Forms: Built a React form builder with keyboard navigation and inline validation.",
           "sourceUrl": null
         }
       ]
     },
     {
-      "company": "Razorpay",
-      "project": "SDK Playground",
+      "company": "SigNoz",
+      "project": "Trace Lab",
       "accepted": true,
-      "elapsedMs": 963,
-      "projectQuoted": true,
-      "specificConnectionSignal": true,
-      "subject": "Typed API client for Razorpay",
-      "body": "Hi Shashank Kumar,\n\nI'm Sample Candidate 2. I build personal software projects and am looking for a backend engineering internship.\n\nYour work on payment acceptance and business payment products interests me because I enjoy building robust API tools.\n\nOne relevant project is SDK Playground: Built a typed API client and an interactive playground to inspect request failures.\n\nI would be interested in exploring how my SDK Playground experience could help Razorpay provide a more reliable, interactive API client for developers.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Razorpay?\n\nBest,\nSample Candidate 2",
+      "elapsedMs": 1116,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 2",
+        "headline": "I build small Go services and experiment with observability.",
+        "skills": [
+          "Go",
+          "OpenTelemetry"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Backend Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:25:59.948Z",
+        "projects": [
+          {
+            "name": "Trace Lab",
+            "summary": "Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Trace Lab for SigNoz",
+      "body": "Hi Pranay Prateek,\n\nI'm Sample Candidate 2. I build small Go services and experiment with observability.\n\nI was interested in this part of SigNoz's product: \"open-source observability software that brings application logs, metrics and distributed traces together\"\n\nOne project I could discuss is Trace Lab: \"Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.\"\n\nAs a starting point, I could instrument a small demo service and compare traces for a successful request and a slow or failed request. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at SigNoz?\n\nBest,\nSample Candidate 2",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1116,
+        "groundingMode": "extractive-v2"
+      },
       "evidence": [
         {
           "id": "F1",
           "kind": "profile",
-          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "text": "I build small Go services and experiment with observability.",
           "sourceUrl": null
         },
         {
           "id": "F2",
           "kind": "startup",
-          "text": "Razorpay provides payment acceptance and business payment products for companies in India.",
-          "sourceUrl": "https://razorpay.com/"
+          "text": "SigNoz builds open-source observability software that brings application logs, metrics and distributed traces together.",
+          "sourceUrl": "https://signoz.io/about-us/"
         },
         {
           "id": "F3",
           "kind": "profile",
-          "text": "SDK Playground: Built a typed API client and an interactive playground to inspect request failures.",
+          "text": "Trace Lab: Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.",
+          "sourceUrl": null
+        }
+      ],
+      "previousAttempt": {
+        "company": "SigNoz",
+        "project": "Trace Lab",
+        "accepted": false,
+        "expectedRejection": false,
+        "input": {
+          "name": "Sample Candidate 2",
+          "headline": "I build small Go services and experiment with observability.",
+          "skills": [
+            "Go",
+            "OpenTelemetry"
+          ],
+          "interests": [],
+          "targetRoles": [
+            "Backend Engineer"
+          ],
+          "preferredLocations": [],
+          "updatedAt": "2026-12-17T04:18:07.502Z",
+          "projects": [
+            {
+              "name": "Trace Lab",
+              "summary": "Built a Go service instrumented with OpenTelemetry spans and a latency dashboard.",
+              "skills": []
+            }
+          ]
+        },
+        "elapsedMs": 61307,
+        "error": "The model output failed validation. Try again or choose template mode."
+      }
+    },
+    {
+      "company": "Sarvam AI",
+      "project": "Speech Evaluation",
+      "accepted": true,
+      "elapsedMs": 61509,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 3",
+        "headline": "I study machine learning and evaluate speech tools in Python.",
+        "skills": [
+          "Python"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "ML Engineer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:19:08.813Z",
+        "projects": [
+          {
+            "name": "Speech Evaluation",
+            "summary": "Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Speech Evaluation for Sarvam AI",
+      "body": "Hi Pratyush Kumar,\n\nI'm Sample Candidate 3. I study machine learning and evaluate speech tools in Python.\n\nI was interested in this part of Sarvam AI's product: \"Sarvam AI develops Indian-language AI models and developer interfaces for speech, translation and conversational applications.\"\n\nOne project I could discuss is Speech Evaluation: \"Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.\"\n\nAs a starting point, I could put together a small transcription-evaluation notebook using public audio, with reproducible error examples and a clear scoring method. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit ML Engineer work at Sarvam AI?\n\nBest,\nSample Candidate 3",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1006,
+        "groundingMode": "extractive-v2"
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "kind": "profile",
+          "text": "I study machine learning and evaluate speech tools in Python.",
           "sourceUrl": null
         },
         {
-          "id": "F4",
+          "id": "F2",
+          "kind": "startup",
+          "text": "Sarvam AI develops Indian-language AI models and developer interfaces for speech, translation and conversational applications.",
+          "sourceUrl": "https://www.sarvam.ai/about-us"
+        },
+        {
+          "id": "F3",
           "kind": "profile",
-          "text": "Candidate skills: Node.js",
+          "text": "Speech Evaluation: Built a Python notebook comparing transcription errors on a small public Hindi audio dataset.",
           "sourceUrl": null
         }
       ]
     },
     {
-      "company": "Zepto",
-      "project": "Inventory Simulator",
+      "company": "Rocketlane",
+      "project": "Onboarding Tracker",
       "accepted": true,
-      "elapsedMs": 1368,
-      "projectQuoted": true,
-      "specificConnectionSignal": true,
-      "subject": "Zepto’s inventory management",
-      "body": "Hi Aadit Palicha,\n\nI'm Sample Candidate 3. I build personal software projects and am looking for a backend engineering internship.\n\nYour work on quick-commerce delivery interests me because I enjoy building systems that handle real-time inventory.\n\nOne relevant project is Inventory Simulator: Built a personal inventory simulator with stock reservations and concurrent order handling.\n\nI would be interested in exploring how my inventory simulator experience could help Zepto optimize stock reservations and concurrent order handling in its fulfillment network.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Zepto?\n\nBest,\nSample Candidate 3",
+      "elapsedMs": 60535,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 4",
+        "headline": "I coordinate volunteer onboarding and organise work in spreadsheets.",
+        "skills": [
+          "Spreadsheets"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Operations"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:20:10.326Z",
+        "projects": [
+          {
+            "name": "Onboarding Tracker",
+            "summary": "Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.",
+            "skills": []
+          }
+        ]
+      },
+      "subject": "Onboarding Tracker for Rocketlane",
+      "body": "Hi Srikrishnan Ganesan,\n\nI'm Sample Candidate 4. I coordinate volunteer onboarding and organise work in spreadsheets.\n\nI was interested in this part of Rocketlane's product: \"software for professional-services delivery, customer onboarding and collaboration across projects and client teams\"\n\nOne project I could discuss is Onboarding Tracker: \"Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.\"\n\nAs a starting point, I could turn a sample onboarding process into a task-and-owner checklist, then test where a handoff could be missed. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Operations work at Rocketlane?\n\nBest,\nSample Candidate 4",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 942,
+        "groundingMode": "extractive-v2"
+      },
       "evidence": [
         {
           "id": "F1",
           "kind": "profile",
-          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "text": "I coordinate volunteer onboarding and organise work in spreadsheets.",
           "sourceUrl": null
         },
         {
           "id": "F2",
           "kind": "startup",
-          "text": "Zepto is an Indian quick-commerce company delivering groceries and everyday products through a network of local fulfilment stores.",
-          "sourceUrl": "https://www.ycombinator.com/companies/zepto"
+          "text": "Rocketlane builds software for professional-services delivery, customer onboarding and collaboration across projects and client teams.",
+          "sourceUrl": "https://www.rocketlane.com/"
         },
         {
           "id": "F3",
           "kind": "profile",
-          "text": "Inventory Simulator: Built a personal inventory simulator with stock reservations and concurrent order handling.",
-          "sourceUrl": null
-        },
-        {
-          "id": "F4",
-          "kind": "profile",
-          "text": "Candidate skills: Python, PostgreSQL",
+          "text": "Onboarding Tracker: Built a spreadsheet tracker for volunteer onboarding tasks, owners and completion dates.",
           "sourceUrl": null
         }
       ]
     },
     {
-      "company": "Juspay",
-      "project": "Checkout Sandbox",
+      "company": "Chatwoot",
       "accepted": true,
-      "elapsedMs": 381,
-      "projectQuoted": true,
-      "specificConnectionSignal": true,
-      "subject": "Checkout sandbox for Juspay",
-      "body": "Hi Vimal Kumar,\n\nI'm Sample Candidate 4. I build personal software projects and am looking for a backend engineering internship.\n\nYour work on payment infrastructure for businesses interests me because I enjoy building robust checkout experiences.\n\nOne relevant project is Checkout Sandbox: Built a checkout sandbox with retry states and accessible form validation.\n\nI would be interested in exploring how my checkout sandbox experience could help enhance Juspay’s checkout product by adding retry logic and accessible form validation.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at Juspay?\n\nBest,\nSample Candidate 4",
+      "elapsedMs": 62305,
+      "evidenceRetained": true,
+      "input": {
+        "name": "Sample Candidate 5",
+        "headline": "I work in customer support and am learning how shared inbox tools organise conversations.",
+        "skills": [
+          "Customer Support"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Customer Support"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:21:10.864Z",
+        "projects": []
+      },
+      "subject": "A possible contribution to Chatwoot",
+      "body": "Hi Pranav Raj,\n\nI'm Sample Candidate 5.\n\nI was interested in this part of Chatwoot's product: \"Chatwoot brings customer conversations from live chat, email and other channels into an open-source support workspace.\"\n\nA detail from my background: \"I work in customer support and am learning how shared inbox tools organise conversations.\"\n\nAs a starting point, I could review a fictional support conversation and write a handoff checklist for the next agent, including what context is missing. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Customer Support work at Chatwoot?\n\nBest,\nSample Candidate 5",
+      "generation": {
+        "requestedMode": "ai",
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "fallbackReason": null,
+        "elapsedMs": 1475,
+        "groundingMode": "extractive-v2"
+      },
       "evidence": [
         {
           "id": "F1",
           "kind": "profile",
-          "text": "I build personal software projects and am looking for a backend engineering internship.",
+          "text": "I work in customer support and am learning how shared inbox tools organise conversations.",
           "sourceUrl": null
         },
         {
           "id": "F2",
           "kind": "startup",
-          "text": "Juspay builds payment infrastructure for businesses, including payment orchestration and checkout products.",
-          "sourceUrl": "https://juspay.io/about"
-        },
-        {
-          "id": "F3",
-          "kind": "profile",
-          "text": "Checkout Sandbox: Built a checkout sandbox with retry states and accessible form validation.",
-          "sourceUrl": null
-        },
-        {
-          "id": "F4",
-          "kind": "profile",
-          "text": "Candidate skills: TypeScript",
-          "sourceUrl": null
+          "text": "Chatwoot brings customer conversations from live chat, email and other channels into an open-source support workspace.",
+          "sourceUrl": "https://www.chatwoot.com/team"
         }
       ]
     },
     {
-      "company": "FamApp",
-      "project": "Budget Notebook",
-      "accepted": true,
-      "elapsedMs": 939,
-      "projectQuoted": true,
-      "specificConnectionSignal": true,
-      "subject": "Budget Notebook for FamApp's FamX wallet",
-      "body": "Hi Sambhav Jain,\n\nI'm Sample Candidate 5. I build personal software projects and am looking for a backend engineering internship.\n\nYour work on consumer payments through UPI and cards interests me because I enjoy building personal finance tools.\n\nOne relevant project is Budget Notebook: Built a personal spending categoriser and a budget dashboard using sample transactions.\n\nI would be interested in exploring how my budgeting dashboard experience could help optimize transaction categorization in FamX wallet.\n\nWould you be open to a brief conversation about whether my background could fit Backend Engineer work at FamApp?\n\nBest,\nSample Candidate 5",
-      "evidence": [
-        {
-          "id": "F1",
-          "kind": "profile",
-          "text": "I build personal software projects and am looking for a backend engineering internship.",
-          "sourceUrl": null
+      "company": "SigNoz",
+      "project": "Poster Study",
+      "accepted": false,
+      "expectedRejection": true,
+      "input": {
+        "name": "Sample Candidate 6",
+        "headline": "I am a student designer focused on typography and event posters.",
+        "skills": [
+          "Figma"
+        ],
+        "interests": [],
+        "targetRoles": [
+          "Designer"
+        ],
+        "preferredLocations": [],
+        "updatedAt": "2026-12-17T04:26:01.072Z",
+        "projects": [
+          {
+            "name": "Poster Study",
+            "summary": "Designed a collection of event posters in Figma for a student art club.",
+            "skills": []
+          }
+        ]
+      },
+      "elapsedMs": 3,
+      "error": "There is not enough supported connection between this background and the company to suggest useful work. Choose a more relevant project or company, or add a factual example to your profile.",
+      "modelOutputs": [],
+      "previousAttempt": {
+        "company": "SigNoz",
+        "project": "Poster Study",
+        "accepted": false,
+        "expectedRejection": true,
+        "input": {
+          "name": "Sample Candidate 6",
+          "headline": "I am a student designer focused on typography and event posters.",
+          "skills": [
+            "Figma"
+          ],
+          "interests": [],
+          "targetRoles": [
+            "Designer"
+          ],
+          "preferredLocations": [],
+          "updatedAt": "2026-12-17T04:22:13.174Z",
+          "projects": [
+            {
+              "name": "Poster Study",
+              "summary": "Designed a collection of event posters in Figma for a student art club.",
+              "skills": []
+            }
+          ]
         },
-        {
-          "id": "F2",
-          "kind": "startup",
-          "text": "FamApp, formerly FamPay, offers consumer payments through UPI and cards, including its FamX wallet.",
-          "sourceUrl": "https://www.famapp.in/"
-        },
-        {
-          "id": "F3",
-          "kind": "profile",
-          "text": "Budget Notebook: Built a personal spending categoriser and a budget dashboard using sample transactions.",
-          "sourceUrl": null
-        },
-        {
-          "id": "F4",
-          "kind": "profile",
-          "text": "Candidate skills: Python",
-          "sourceUrl": null
-        }
-      ]
+        "elapsedMs": 1,
+        "error": "There is not enough supported connection between this background and the company to suggest useful work. Choose a more relevant project or company, or add a factual example to your profile."
+      }
     }
   ]
 }
