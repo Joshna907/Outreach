@@ -1,0 +1,64 @@
+{
+  "checkedAt": "2026-12-17T09:26:54.558Z",
+  "input": "Generated one-page fictional PDF; no personal data.",
+  "extraction": {
+    "status": 200,
+    "text": "Demo Candidate\nBackend developer.\nSkills: TypeScript, Node.js, PostgreSQL\nBuilt a task queue using Node.js.",
+    "pages": 1,
+    "suggestedProfile": {
+      "name": "Demo Candidate",
+      "headline": null,
+      "skills": [
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "interests": [],
+      "targetRoles": [],
+      "preferredLocations": [],
+      "projects": []
+    },
+    "fieldEvidence": [
+      {
+        "field": "name",
+        "value": "Demo Candidate",
+        "excerpt": "Demo Candidate"
+      },
+      {
+        "field": "skills",
+        "value": "TypeScript",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      },
+      {
+        "field": "skills",
+        "value": "Node.js",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      },
+      {
+        "field": "skills",
+        "value": "PostgreSQL",
+        "excerpt": "Skills: TypeScript, Node.js, PostgreSQL"
+      }
+    ],
+    "fieldsToReview": [
+      "name",
+      "headline",
+      "skills",
+      "interests",
+      "targetRoles",
+      "preferredLocations",
+      "projects"
+    ],
+    "requiresReview": true,
+    "profileSaved": false,
+    "method": "pdf-text-and-rules",
+    "warnings": [
+      "Review the text against your resume. Columns, tables, and unusual fonts may affect reading order.",
+      "Name and skills are tentative rule-based suggestions, not verified facts. Skill mentions do not prove proficiency.",
+      "Headline, career preferences, and projects must be completed by you. Nothing has been saved to your profile."
+    ]
+  },
+  "noAutomaticProfileSave": true,
+  "invalidFileRejected": true,
+  "cleanupStatus": 204
+}

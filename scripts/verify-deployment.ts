@@ -74,10 +74,36 @@ try {
   }
   report.aiAttempts = aiAttempts;
   report.strictAi = { status: ai.status, result: ai.data };
-  if (ai.status === 201) { assert.equal(ai.data.generator, 'ai'); checks.push('Real deployed AI-only generation with no fallback'); }
-  else checks.push(`AI-only returns explicit error (${ai.status}); no fake success`);
+  if (ai.status === 201) {
+    assert.equal(ai.data.generator, 'ai');
+    assert.equal(ai.data.generation.groundingMode, 'extractive-v2');
+    assert.equal(ai.data.generation.fallbackReason, null);
+    assert.ok(ai.data.body.includes('form-flow demo'));
+    assert.ok(!ai.data.body.includes('whether a similar approach'));
+    const aiPath = `/v1/drafts/${ai.data.id}`;
+    assert.equal((await request(aiPath, 'PATCH', { subject: 'Reviewed live AI draft', status: 'reviewed' }, session)).status, 200);
+    const savedAi = (await request(aiPath, 'GET', undefined, session)).data;
+    assert.equal(savedAi.subject, 'Reviewed live AI draft');
+    assert.equal(savedAi.status, 'reviewed');
+    assert.equal(savedAi.generation.groundingMode, 'extractive-v2');
+    assert.equal((await request(aiPath, 'GET', undefined, other)).status, 404);
+    checks.push('Real deployed extractive-v2 AI-only generation, concrete suggestion, edit/review/save/reopen and isolation');
+  } else { checks.push(`AI-only returns explicit error (${ai.status}); no fake success`); }
+  const beforeWeak = (await request('/v1/drafts', 'GET', undefined, session)).data.drafts.length;
+  const weak = (await request('/v1/profile', 'PUT', { ...input, projects: [{ name: 'Posters', summary: 'Designed event posters in Figma for a student art club.', skills: [] }] }, session)).data;
+  for (const mode of ['ai', 'auto']) {
+    const rejected = await request('/v1/drafts', 'POST', { ...payload, profileUpdatedAt: weak.updatedAt, generationMode: mode, externalAiConsent: true }, session);
+    assert.equal(rejected.status, 422);
+    assert.equal(rejected.data.error.code, 'AI_INSUFFICIENT_EVIDENCE');
+  }
+  assert.equal((await request('/v1/drafts', 'GET', undefined, session)).data.drafts.length, beforeWeak);
+  checks.push('Weak selected project rejected in AI and automatic modes without saving a fallback');
+  assert.equal((await request('/v1/send', 'POST', {}, session)).status, 404);
+  checks.push('No sending endpoint');
   report.research = (await request('/v1/research')).data;
+  assert.equal((report.research as { summary: { mailboxVerified: number } }).summary.mailboxVerified, 0);
   console.log(JSON.stringify({ checks, aiStatus: report.aiStatus, strictAiStatus: ai.status, aiError: ai.status === 201 ? null : ai.data }, null, 2));
+  assert.equal(ai.status, 201, 'The live strict AI flow did not succeed; consult the saved report.');
 } finally {
   report.cleanup = await Promise.all(sessions.map(async session => ({ status: (await request('/v1/session', 'DELETE', undefined, session)).status })));
   await writeFile(new URL('../submission/deployment-verification.json', import.meta.url), JSON.stringify(report, null, 2) + '\n');

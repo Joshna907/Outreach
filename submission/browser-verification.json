@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-17T09:31:13.0731497Z",
+  "origin": "https://outreach-or8o.onrender.com",
+  "browser": "In-app browser; restored fictional QA workspace, not a fresh incognito session",
+  "sendingEnabled": false,
+  "checks": [
+    "Groq ready; AI-only generation succeeded after explicit shared-quota feedback and cooldown",
+    "Untagged project retained with concrete form-flow suggestion",
+    "Edited subject and reviewed state persisted after save and browser reload",
+    "Copy email contained reviewed subject",
+    "390x844 profile and editor checked visually; document clientWidth=380 and scrollWidth=380",
+    "Unrelated second project disabled AI/automatic draft button; switching back restored it",
+    "No viewport override left active"
+  ],
+  "reference": {
+    "demo": "Public embedded 37-second hero demo observed in browser: upload, generation, editable messages, recipient context and end card",
+    "paid": false,
+    "signedUp": false,
+    "url": "https://mpped.com/"
+  },
+  "contactSourceChecks": [
+    "https://signoz.io/about-us/ still publishes Pranay contact; conflicting second-founder text/link remains excluded",
+    "https://shashankkr.com/ still publishes founder professional contact; no mailbox claim"
+  ],
+  "submissionForm": {
+    "state": "Form and Submit button visible; nothing entered or submitted",
+    "url": "https://tally.so/r/KplXXz",
+    "lateSubmissionEligibility": "Not established by form accessibility"
+  },
+  "limitations": [
+    "Five published addresses; three historical addresses need reconfirmation; zero individual mailboxes verified",
+    "No comprehensive accessibility, device, production-load or inbox-placement certification"
+  ]
+}

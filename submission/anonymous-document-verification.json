@@ -1,0 +1,49 @@
+{
+  "checkedAt": "2026-12-17T09:31:57.451Z",
+  "authenticationSent": false,
+  "status": 200,
+  "contentType": "text/plain; charset=utf-8",
+  "requiredHeadings": [
+    {
+      "heading": "Approach",
+      "present": true
+    },
+    {
+      "heading": "Data sourcing",
+      "present": true
+    },
+    {
+      "heading": "Email-finding method",
+      "present": true
+    },
+    {
+      "heading": "Matching and personalisation",
+      "present": true
+    },
+    {
+      "heading": "Tools and AI used",
+      "present": true
+    },
+    {
+      "heading": "Tech stack and architecture",
+      "present": true
+    },
+    {
+      "heading": "Costs",
+      "present": true
+    },
+    {
+      "heading": "Limitations and trade-offs",
+      "present": true
+    },
+    {
+      "heading": "Beyond the product (brownie points)",
+      "present": true
+    }
+  ],
+  "headingsInOrder": true,
+  "currentRevision": true,
+  "referenceDemoReview": true,
+  "liveVerificationNotes": true,
+  "noLoginPage": true
+}

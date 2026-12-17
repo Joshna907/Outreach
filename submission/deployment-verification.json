@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T04:12:23.544Z",
+  "checkedAt": "2026-12-17T09:21:25.651Z",
   "origin": "https://outreach-or8o.onrender.com",
   "sendingEnabled": false,
   "checks": [
@@ -8,7 +8,9 @@
     "Explicit untagged project retained in labelled template",
     "Edit, review, save and reopen via independent HTTP request",
     "Separate workspace cannot read draft",
-    "Real deployed AI-only generation with no fallback"
+    "Real deployed extractive-v2 AI-only generation, concrete suggestion, edit/review/save/reopen and isolation",
+    "Weak selected project rejected in AI and automatic modes without saving a fallback",
+    "No sending endpoint"
   ],
   "health": {
     "status": "ok",
@@ -30,16 +32,16 @@
   "strictAi": {
     "status": 201,
     "result": {
-      "id": "9721ddb6-f059-4d94-97d1-73bec3c18407",
+      "id": "d8ca5011-f96b-4439-bfc5-72fa40a6e1ac",
       "startupId": "appsmith",
       "founderId": "abhishek-nayak",
       "selectedProject": {
         "index": 0,
         "name": "Accessible Forms",
-        "profileUpdatedAt": "2026-12-17T04:14:05.589Z"
+        "profileUpdatedAt": "2026-12-17T09:23:07.540Z"
       },
       "subject": "Accessible Forms for Appsmith",
-      "body": "Hi Abhishek Nayak,\n\nI'm Deployment QA. I build accessible frontend interfaces with React and TypeScript.\n\nYour work on \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\" caught my attention.\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nI would be interested in prototyping a small experiment to explore whether a similar approach could support \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\".\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nDeployment QA",
+      "body": "Hi Abhishek Nayak,\n\nI'm Deployment QA. I build accessible frontend interfaces with React and TypeScript.\n\nI was interested in this part of Appsmith's product: \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\"\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nAs a starting point, I could build a small form-flow demo with keyboard navigation and validation, using dummy data, then review where users get stuck. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nDeployment QA",
       "status": "draft",
       "generator": "ai",
       "isDemo": false,
@@ -70,30 +72,46 @@
         "No mailbox deliverability check has been performed. No email will be sent.",
         "Reviewed official About/community pages. No attributable professional founder address retained; no inferred pattern or broker unlock used.",
         "Founder email has not been discovered.",
-        "AI selected verbatim evidence and a future experiment. Historical statements come from your reviewed inputs; review every claim and the proposed connection before using.",
+        "AI selected verbatim evidence. The server chose a bounded future-work suggestion from reviewed rules; review every claim and the proposed connection before using.",
         "Source excerpts establish provenance, not independent verification of your experience. User edits are not automatically grounded.",
         "Generated through Groq hosted inference with your consent. Free-plan rate limits apply."
       ],
-      "createdAt": "2026-12-17T04:14:24.168Z",
-      "updatedAt": "2026-12-17T04:14:24.168Z",
+      "createdAt": "2026-12-17T09:23:24.239Z",
+      "updatedAt": "2026-12-17T09:23:24.239Z",
       "generation": {
         "requestedMode": "ai",
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
         "fallbackReason": null,
-        "elapsedMs": 635,
-        "groundingMode": "extractive-v1"
+        "elapsedMs": 489,
+        "groundingMode": "extractive-v2"
       }
     }
   },
   "research": {
-    "checkedAt": "2026-12-17T02:59:51.797Z",
-    "method": "Basic syntax check and DNS MX lookup only. MX proves domain mail routing, not mailbox existence, ownership or deliverability. No SMTP probing and no emails sent.",
+    "checkedAt": "2026-12-17T04:20:08.971Z",
+    "completedAt": "2026-12-17T04:20:09.351Z",
+    "effort": {
+      "startedAt": "2026-12-17T04:20:08.968Z",
+      "automatedCheckElapsedMs": 381,
+      "addressRecordsProcessed": 12,
+      "actualDomainLookups": 3,
+      "cachedAddressChecks": 2,
+      "directDnsQueries": 3,
+      "httpsDnsQueries": 3,
+      "scope": "Wall-clock time for this syntax/DNS run only, including network waits. Discovery, source reading, human decisions and implementation excluded. Not a per-founder discovery benchmark.",
+      "humanResearchMinutes": null,
+      "paidVerificationApiCalls": 0,
+      "smtpProbes": 0,
+      "emailsSent": 0
+    },
+    "method": "Basic syntax check and DNS MX lookup only. MX proves domain mail routing, not mailbox existence, ownership or deliverability. No MX is inconclusive because SMTP can fall back to A/AAAA records; null MX explicitly declares no mail service. DNS errors are inconclusive. No SMTP probing and no emails sent.",
     "summary": {
       "companies": 10,
       "founders": 12,
       "publishedAddresses": 5,
       "mxFoundAddresses": 5,
+      "historicalAddressesNeedingReconfirmation": 3,
       "mailboxVerified": 0,
       "uniqueMailDomains": 3,
       "paidApiCostUsd": 0
@@ -106,6 +124,13 @@
         "email": "pranay@signoz.io",
         "addressEvidence": "published",
         "source": "https://signoz.io/about-us/",
+        "publicationAssessment": {
+          "level": "published_unverified",
+          "label": "Published address — mailbox unverified",
+          "guidance": "Publication supports attribution at the time observed. It does not establish current ownership, mailbox existence or delivery."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Explicitly published beside the CEO/co-founder on the company-owned About page, reviewed 17 Dec 2026. Syntax/domain checks are separate; individual mailbox existence is not established.",
         "syntaxValid": true,
         "domain": "signoz.io",
         "domainCheck": {
@@ -120,23 +145,26 @@
               "exchange": "alt2.aspmx.l.google.com."
             },
             {
-              "priority": 5,
-              "exchange": "alt1.aspmx.l.google.com."
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
             },
             {
               "priority": 10,
               "exchange": "aspmx3.googlemail.com."
             },
             {
-              "priority": 1,
-              "exchange": "aspmx.l.google.com."
+              "priority": 5,
+              "exchange": "alt1.aspmx.l.google.com."
             }
           ],
           "transport": "DNS-over-HTTPS",
           "resolver": "https://dns.google/resolve?name=signoz.io&type=MX",
           "directDnsError": "ECONNREFUSED"
         },
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No permitted individual-mailbox verifier configured. Syntax and MX do not establish existence, ownership, catch-all status or delivery.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "appsmith",
@@ -145,10 +173,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Reviewed official About/community pages. No attributable professional founder address retained; no inferred pattern or broker unlock used.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "tooljet",
@@ -157,10 +195,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Reviewed official product/office material and public founder identity sources. No direct founder-owned professional email retained. Generic inboxes and masked broker results are not treated as founder addresses.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "chatwoot",
@@ -169,10 +217,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Reviewed company team page, investor profile and founder-owned GitHub. No sufficiently supported professional address retained; third-party masked records are not verification.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "sarvam",
@@ -181,10 +239,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Reviewed official founder, announcement and SDK sources. No attributable professional founder email retained; general company contacts are not substituted.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "rocketlane",
@@ -193,10 +261,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-17",
+        "sourceNote": "Reviewed company product, founder-author and public developer sources. No direct professional founder address retained; no guessing or paywall bypass.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "famapp",
@@ -205,10 +283,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Reviewed official company pages, YC profile and exact-name/domain searches. No sufficiently attributable founder address found. General support contacts are not substituted for a founder email.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "juspay",
@@ -217,10 +305,20 @@
         "email": null,
         "addressEvidence": "unknown",
         "source": null,
+        "publicationAssessment": {
+          "level": "missing",
+          "label": "Address not found",
+          "guidance": "Research a public professional contact before using this draft."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Reviewed official pages, founder profiles and exact-name/domain searches. Private-looking employment documents were excluded. No sufficiently supported public professional address retained.",
         "syntaxValid": null,
         "domain": null,
         "domainCheck": null,
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No attributable address retained; no guessed address submitted for checking.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "razorpay",
@@ -229,14 +327,29 @@
         "email": "shashank@razorpay.com",
         "addressEvidence": "published",
         "source": "https://shashankkr.com/",
+        "publicationAssessment": {
+          "level": "published_unverified",
+          "label": "Published address — mailbox unverified",
+          "guidance": "Publication supports attribution at the time observed. It does not establish current ownership, mailbox existence or delivery."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Self-published on the founder’s personal website, which identifies him as Razorpay founder and managing director. Observed 7 Dec 2026. Publication does not establish mailbox deliverability.",
         "syntaxValid": true,
         "domain": "razorpay.com",
         "domainCheck": {
           "status": "mx_found",
           "records": [
             {
+              "priority": 10,
+              "exchange": "alt3.aspmx.l.google.com."
+            },
+            {
               "priority": 5,
               "exchange": "alt2.aspmx.l.google.com."
+            },
+            {
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
             },
             {
               "priority": 5,
@@ -244,22 +357,17 @@
             },
             {
               "priority": 10,
-              "exchange": "alt3.aspmx.l.google.com."
-            },
-            {
-              "priority": 10,
               "exchange": "alt4.aspmx.l.google.com."
-            },
-            {
-              "priority": 1,
-              "exchange": "aspmx.l.google.com."
             }
           ],
           "transport": "DNS-over-HTTPS",
           "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
           "directDnsError": "ECONNREFUSED"
         },
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No permitted individual-mailbox verifier configured. Syntax and MX do not establish existence, ownership, catch-all status or delivery.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "razorpay",
@@ -268,14 +376,29 @@
         "email": "harshil@razorpay.com",
         "addressEvidence": "published",
         "source": "https://who.is/whois/razorpay.com",
+        "publicationAssessment": {
+          "level": "historical",
+          "label": "Historical publication — reconfirm",
+          "guidance": "Reconfirm this address against a current founder/company source before using it. Mailbox existence, ownership and catch-all behaviour remain unknown."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Published as the named administrative/technical domain contact in a WHOIS record last fetched 6 Nov 2026. This is historical domain-contact evidence, weaker than a current self-published contact page; the mailbox is unverified.",
         "syntaxValid": true,
         "domain": "razorpay.com",
         "domainCheck": {
           "status": "mx_found",
           "records": [
             {
+              "priority": 10,
+              "exchange": "alt3.aspmx.l.google.com."
+            },
+            {
               "priority": 5,
               "exchange": "alt2.aspmx.l.google.com."
+            },
+            {
+              "priority": 1,
+              "exchange": "aspmx.l.google.com."
             },
             {
               "priority": 5,
@@ -283,22 +406,17 @@
             },
             {
               "priority": 10,
-              "exchange": "alt3.aspmx.l.google.com."
-            },
-            {
-              "priority": 10,
               "exchange": "alt4.aspmx.l.google.com."
-            },
-            {
-              "priority": 1,
-              "exchange": "aspmx.l.google.com."
             }
           ],
           "transport": "DNS-over-HTTPS",
           "resolver": "https://dns.google/resolve?name=razorpay.com&type=MX",
           "directDnsError": "ECONNREFUSED"
         },
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No permitted individual-mailbox verifier configured. Syntax and MX do not establish existence, ownership, catch-all status or delivery.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "zepto",
@@ -307,6 +425,13 @@
         "email": "aadit@zeptonow.com",
         "addressEvidence": "published",
         "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+        "publicationAssessment": {
+          "level": "historical",
+          "label": "Historical publication — reconfirm",
+          "guidance": "Reconfirm this address against a current founder/company source before using it. Mailbox existence, ownership and catch-all behaviour remain unknown."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Address appears beside his name in the recipients list of a May 2025 public third-party letter, page 4. PDF text checked 7 Dec 2026. This is historical third-party evidence, not founder confirmation or an endorsement of the letter’s claims.",
         "syntaxValid": true,
         "domain": "zeptonow.com",
         "domainCheck": {
@@ -321,7 +446,10 @@
           "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
           "directDnsError": "ECONNREFUSED"
         },
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No permitted individual-mailbox verifier configured. Syntax and MX do not establish existence, ownership, catch-all status or delivery.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       },
       {
         "companyId": "zepto",
@@ -330,6 +458,13 @@
         "email": "kaivalya@zeptonow.com",
         "addressEvidence": "published",
         "source": "https://www.medianama.com/wp-content/uploads/2025/05/300-Q-Commerce-Menace.pdf#page=4",
+        "publicationAssessment": {
+          "level": "historical",
+          "label": "Historical publication — reconfirm",
+          "guidance": "Reconfirm this address against a current founder/company source before using it. Mailbox existence, ownership and catch-all behaviour remain unknown."
+        },
+        "catalogReviewedAt": "2026-12-07",
+        "sourceNote": "Address appears beside his name in the recipients list of a May 2025 public third-party letter, page 4. PDF text checked 7 Dec 2026. The old zeptonow.com domain may differ from current contact preferences; mailbox unverified.",
         "syntaxValid": true,
         "domain": "zeptonow.com",
         "domainCheck": {
@@ -344,7 +479,10 @@
           "resolver": "https://dns.google/resolve?name=zeptonow.com&type=MX",
           "directDnsError": "ECONNREFUSED"
         },
-        "mailboxStatus": "not_checked"
+        "mailboxStatus": "not_checked",
+        "mailboxReason": "No permitted individual-mailbox verifier configured. Syntax and MX do not establish existence, ownership, catch-all status or delivery.",
+        "catchAllStatus": "unknown",
+        "ownershipStatus": "unverified"
       }
     ]
   },

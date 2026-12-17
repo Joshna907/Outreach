@@ -5,6 +5,7 @@
   "documentAccess": "Anyone with the link: Viewer",
   "submitted": false,
   "documentNeedsUpdate": false,
-  "documentVerification": "Updated 17 December 2026 with extractive-v2, five positive real-Groq evaluations, weak-fit rejection and measured contact checks. Three exact paragraph replacements were verified in copied document text; all nine required headings remain and Saved to Drive was observed. Share control reports anyone with the link, no sign-in required. Anonymous access was not independently tested.",
-  "deploymentNeedsUpdate": "The prior Groq/Turso revision passed public API checks, including strict Groq generation. Deploy the extractive-v2 revision for concrete suggestions, weak-fit gating, historical-contact warnings and refreshed verification evidence. deployment-verification.json records the earlier live revision, not these new changes."
+  "documentVerification": "On 17 December 2026, an unauthenticated HTTP export returned the current text and all nine headings with no login cookies or credentials. Share control reports anyone with the link, no sign-in required. Reference-demo and production-verification notes were subsequently updated and Saved to Drive was observed. See anonymous-document-verification.json.",
+  "deploymentNeedsUpdate": false,
+  "deploymentVerification": "On 17 December 2026 the public extractive-v2 API passed strict AI, concrete suggestions, edit/review/save/reopen, isolation, preference regression checks and weak-project rejection. Browser checks independently passed AI generation, quota feedback, save/reload, copying, project switching and phone-sized profile/editor layouts. Live PDF extraction and invalid-file rejection passed. See deployment-verification.json, live-pdf-verification.json and browser-verification.json."
 }
