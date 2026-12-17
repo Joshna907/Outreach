@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-17T12:21:04.920Z",
+  "platform": "win32",
+  "node": "v22.22.3",
+  "method": "Compiled production modules; Fastify application loaded; synthetic one- and three-page scans. Parent peak RSS plus highest sequential worker RSS is an upper-bound estimate, not a Render/Linux memory certification.",
+  "apiCostUsd": 0,
+  "runtimeNetworkDownloads": false,
+  "results": [
+    {
+      "scannedPages": 1,
+      "elapsedMs": 1769,
+      "confidence": 94,
+      "parentPeakRssMb": 77,
+      "workerPeakRssMb": 122,
+      "conservativeCombinedMb": 199
+    },
+    {
+      "scannedPages": 3,
+      "elapsedMs": 2922,
+      "confidence": 94,
+      "parentPeakRssMb": 79,
+      "workerPeakRssMb": 130,
+      "conservativeCombinedMb": 209
+    }
+  ]
+}

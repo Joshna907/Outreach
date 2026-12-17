@@ -86,7 +86,7 @@ test('rejects non-PDF, renamed text, corrupt PDF, and multi-file upload', async 
     headers: { ...headers, 'content-type': two.contentType }, payload: two.payload })).statusCode, 400);
 });
 
-test('empty PDFs explain OCR limitation and long PDFs are rejected', async t => {
+test('empty PDFs remain unreadable after OCR and long PDFs are rejected', async t => {
   const { app, headers } = await setup();
   t.after(() => app.close());
   const empty = await upload(app, headers, pdfFixture([]));

@@ -140,7 +140,7 @@ export async function buildApp(options: DatabaseOptions & {
     config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     schema: {
       ...secured, summary: 'Extract a PDF resume for review; does not save the profile',
-      description: 'Upload exactly one file named file. PDF only, max 5 MiB and 10 pages. Returns extracted text and tentative suggestions. Review and complete them before PUT /v1/profile. No OCR. Uploaded files and extracted text are not persisted.',
+      description: 'Upload exactly one file named file. PDF only, max 5 MiB and 10 pages. English OCR handles up to three image-only pages; review recognition errors before saving. Uploaded files and extracted text are not persisted.',
       consumes: ['multipart/form-data'],
     },
   }, async (request, reply) => {
@@ -179,12 +179,14 @@ export async function buildApp(options: DatabaseOptions & {
       }
       const extracted = await extractPdf(upload.data);
       return {
-        ...extracted,
+        text: extracted.text, pages: extracted.pages,
+        ...(extracted.ocrPages ? { ocrPages: extracted.ocrPages, ocrConfidence: extracted.ocrConfidence } : {}),
         ...suggestProfile(extracted.text),
         requiresReview: true,
         profileSaved: false,
-        method: 'pdf-text-and-rules',
+        method: extracted.method ?? 'pdf-text-and-rules',
         warnings: [
+          ...(extracted.ocrPages ? ['English OCR was used for image-only pages. Names, punctuation, numbers, columns and skill spellings may be wrong. Check every extracted detail before saving.'] : []),
           'Review the text against your resume. Columns, tables, and unusual fonts may affect reading order.',
           'Name and skills are tentative rule-based suggestions, not verified facts. Skill mentions do not prove proficiency.',
           'Headline, career preferences, and projects must be completed by you. Nothing has been saved to your profile.',

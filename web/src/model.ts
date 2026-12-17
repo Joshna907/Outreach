@@ -6,6 +6,7 @@ export type AiStatus = { provider?: string; available: boolean; reason: string |
 export type Match = StartupMatch;
 export type Extraction = {
   text: string; pages: number;
+  method?: 'pdf-text-and-rules' | 'pdf-ocr-and-rules'; ocrPages?: number; ocrConfidence?: number;
   suggestedProfile: { name: string | null; skills: string[] };
   fieldEvidence: { field: string; value: string; excerpt: string }[];
 };

@@ -27,7 +27,7 @@ export default function ProfileForm(props: Props) {
     </PageHeading>
     <form onSubmit={props.onSave} className="stack" aria-busy={saving || extracting}>
       <section className="panel">
-        <div className="section-heading"><div><h2>Add your background</h2><p className="muted">Upload a résumé to get started, or enter your details below.</p></div></div>
+        <div className="section-heading"><div><h2>Add your background</h2><p className="muted">Upload a PDF résumé or enter your details below. English OCR can read up to three scanned pages.</p></div></div>
         <div className="segmented" role="tablist" aria-label="Add your background" onKeyDown={event => {
           if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
           event.preventDefault();
@@ -43,7 +43,7 @@ export default function ProfileForm(props: Props) {
           }}>
             <span className="file-symbol" aria-hidden="true"><svg viewBox="0 0 32 38" fill="none"><path d="M7 2h13l7 7v26H5V2h2Zm13 0v9h7M10 18h12m-12 5h12m-12 5h7" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg><span>PDF</span></span>
             <strong>{extracting ? 'Reading your résumé…' : extraction ? 'Résumé text extracted' : 'Choose a résumé or drop it here'}</strong>
-            <p className="muted">PDF only, up to 5 MB. The uploaded file is not stored.</p>
+            <p className="muted">PDF only, up to 5 MB and 10 pages. Up to 3 scanned pages can use English OCR. The uploaded file is not stored.</p>
             <input ref={fileInput} className="visually-hidden" type="file" id="resume-pdf" accept="application/pdf,.pdf" aria-label="Choose résumé PDF"
               tabIndex={-1} disabled={extracting || saving} onChange={event => { const file = event.target.files?.[0]; if (file) props.onUpload(file); event.target.value = ''; }} />
             <button className="button secondary" type="button" disabled={extracting || saving} onClick={() => fileInput.current?.click()}>{extracting ? 'Extracting text…' : extraction ? 'Choose another PDF' : 'Choose PDF'}</button>
@@ -51,7 +51,7 @@ export default function ProfileForm(props: Props) {
         </div> : <div id="background-manual" role="tabpanel" aria-labelledby="manual-tab"><p className="help">No résumé needed. Fill in the profile below; only your name, background, and skills are required.</p></div>}
         {props.uploadError && <div className="extraction-review"><Notice kind="error">{props.uploadError}</Notice></div>}
         {extraction && <div className="extraction-review">
-          <Notice>We suggested a name and skills from {extraction.pages} {extraction.pages === 1 ? 'page' : 'pages'}. Review them below and add your background, preferences, and projects.</Notice>
+          <Notice>We suggested a name and skills from {extraction.pages} {extraction.pages === 1 ? 'page' : 'pages'}. {extraction.method === 'pdf-ocr-and-rules' && `English OCR read ${extraction.ocrPages} scanned page(s); check recognition errors carefully. `}Review them below and add your background, preferences, and projects.</Notice>
           <details><summary>Review extracted text and suggestions</summary>
             <div className="extracted-text">{extraction.text}</div>
             {extraction.fieldEvidence.length > 0 && <ul className="evidence-list">{extraction.fieldEvidence.map((evidence, index) => <li key={index}><strong>{evidence.value}</strong><p>{evidence.excerpt}</p></li>)}</ul>}

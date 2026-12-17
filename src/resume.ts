@@ -4,36 +4,40 @@ import { ApiError } from './errors.js';
 export const MAX_RESUME_BYTES = 5 * 1024 * 1024;
 export const MAX_RESUME_PAGES = 10;
 export const MAX_RESUME_TEXT = 50_000;
-export type PdfText = { text: string; pages: number };
-export type WorkerReply = { ok: true; result: PdfText } | { ok: false; code: string };
+export type PdfText = { text: string; pages: number; method?: 'pdf-text-and-rules' | 'pdf-ocr-and-rules'; ocrPages?: number; ocrConfidence?: number; peakWorkerRssMb?: number };
+export type PdfWorkerResult = PdfText & { pageTexts?: string[]; ocrImages?: { index: number; data: string }[] };
+export type WorkerReply = { ok: true; result: PdfWorkerResult } | { ok: false; code: string };
 
 const pdfErrors: Record<string, [number, string]> = {
   PDF_PASSWORD_REQUIRED: [422, 'This PDF is password protected. Upload an unlocked copy or enter your profile manually.'],
   PDF_PAGE_LIMIT: [422, `Upload a resume with no more than ${MAX_RESUME_PAGES} pages.`],
   PDF_TEXT_LIMIT: [422, 'This PDF contains too much text. Upload a shorter resume.'],
-  PDF_NO_TEXT: [422, 'No usable text was found. Scanned/image-only PDFs need OCR, which is not supported yet. Use a text-based PDF or enter your profile manually.'],
+  PDF_NO_TEXT: [422, 'No readable text was found after text extraction and English OCR. Try a clearer scan or enter your profile manually.'],
+  PDF_OCR_PAGE_LIMIT: [422, 'This PDF needs OCR on more than three pages. Upload a shorter scan or enter your profile manually.'],
+  PDF_OCR_IMAGE_LIMIT: [422, 'This scan has unusual page dimensions. Export it at a standard page size or enter your profile manually.'],
   PDF_INVALID: [422, 'This PDF could not be read. Export a new PDF or enter your profile manually.'],
 };
 
 // A separate process lets the server stop slow parsers without blocking HTTP work.
-export function extractPdf(buffer: Buffer): Promise<PdfText> {
+let activeParser = false;
+function runWorker(name: 'resume-worker' | 'ocr-worker', payload: { data: string } | PdfWorkerResult, heap: number, timeoutMs: number): Promise<PdfWorkerResult> {
   return new Promise((resolve, reject) => {
     const development = import.meta.url.endsWith('.ts');
-    const worker = fork(new URL(`./resume-worker.${development ? 'ts' : 'js'}`, import.meta.url), {
-      execArgv: [...(development ? ['--import', 'tsx'] : []), '--max-old-space-size=256'],
+    const worker = fork(new URL(`./${name}.${development ? 'ts' : 'js'}`, import.meta.url), {
+      execArgv: [...(development ? ['--import', 'tsx'] : []), `--max-old-space-size=${heap}`],
       stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
     });
     let settled = false;
-    const finish = (error?: Error, result?: PdfText) => {
+    const finish = (error?: Error, result?: PdfWorkerResult) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      worker.kill();
-      if (error) reject(error);
-      else resolve(result!);
+      const complete = () => { if (error) reject(error); else resolve(result!); };
+      if (worker.exitCode !== null || worker.signalCode !== null) complete();
+      else { worker.once('exit', complete); worker.kill(); }
     };
     const timer = setTimeout(() => finish(new ApiError(422, 'PDF_TIMEOUT',
-      'PDF extraction took too long. Upload a simpler PDF or enter your profile manually.')), 15_000);
+      'PDF/OCR reading took too long. Upload a clearer, shorter PDF or enter your profile manually.')), Math.max(1, timeoutMs));
     worker.once('message', (message: WorkerReply) => {
       if (message.ok) finish(undefined, message.result);
       else {
@@ -43,10 +47,23 @@ export function extractPdf(buffer: Buffer): Promise<PdfText> {
     });
     worker.once('error', () => finish(new ApiError(503, 'PDF_UNAVAILABLE', 'PDF extraction is temporarily unavailable. Try again or enter your profile manually.')));
     worker.once('exit', () => finish(new ApiError(422, 'PDF_INVALID', pdfErrors.PDF_INVALID![1])));
-    worker.send({ data: buffer.toString('base64') }, error => {
+    worker.send(payload, error => {
       if (error) finish(new ApiError(503, 'PDF_UNAVAILABLE', 'PDF extraction is temporarily unavailable.'));
     });
   });
+}
+
+export async function extractPdf(buffer: Buffer): Promise<PdfText> {
+  if (activeParser) throw new ApiError(503, 'PDF_BUSY', 'Another résumé is being read. Try again shortly or enter your profile manually.');
+  activeParser = true;
+  try {
+    const deadline = Date.now() + 60_000;
+    const parsed = await runWorker('resume-worker', { data: buffer.toString('base64') }, 256, deadline - Date.now());
+    // The parser process has exited before OCR is allowed to allocate memory.
+    const result = parsed.ocrImages?.length ? await runWorker('ocr-worker', parsed, 128, deadline - Date.now()) : parsed;
+    const { pageTexts: _pages, ocrImages: _images, ...text } = result;
+    return { ...text, peakWorkerRssMb: Math.max(parsed.peakWorkerRssMb ?? 0, text.peakWorkerRssMb ?? 0) };
+  } finally { activeParser = false; }
 }
 
 const skillPatterns: [string, string][] = [

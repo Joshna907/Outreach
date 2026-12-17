@@ -19,6 +19,7 @@ const scripts = {
   'dev:ui': [[...vite, '--config', 'web/vite.config.ts']],
   'build:api': [[...tsc, '-p', 'tsconfig.json']],
   'build:ui': [[...vite, 'build', '--config', 'web/vite.config.ts']],
+  'verify:ocr': [[...tsc, '-p', 'tsconfig.json'], ['--import', 'tsx', 'scripts/create-ocr-fixtures.ts'], ['scripts/measure-ocr.mjs']],
   build: [[...tsc, '-p', 'tsconfig.json'], [...vite, 'build', '--config', 'web/vite.config.ts']],
   typecheck: [[...tsc, '--noEmit', '-p', 'tsconfig.json'], [...tsc, '-p', 'tsconfig.test.json'], [...tsc, '-p', 'web/tsconfig.json']],
   test: [['--import', 'tsx', '--test', ...(mode === 'test' ? readdirSync('tests').filter(name => name.endsWith('.test.ts')).map(name => `tests/${name}`) : [])]],

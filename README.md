@@ -22,7 +22,7 @@ Built for the Proofr full-stack assignment, this is a working prototype with a s
 
 ## How it works
 
-1. **Bring your background.** Upload a text-based PDF resume or enter your skills, projects, interests, and preferences. Review extracted suggestions before saving.
+1. **Bring your background.** Upload a text PDF or English scanned résumé, or enter your details manually. Up to three scanned pages use local OCR; review all recognised text and suggestions before saving.
 2. **Find a relevant team.** Browse ranked startup matches with a score breakdown and the specific reasons behind each match.
 3. **Inspect the context.** Review company sources, selected founders, published email evidence, and the limits of each contact check.
 4. **Write your introduction.** Generate a Groq AI draft or use the labelled template mode. Edit, review, save, archive, delete, or copy it.
@@ -176,9 +176,11 @@ Recorded checks are available in [submission/](submission/). They describe dated
 
 The frontend and backend run as one Node service. On Render free, configure **Turso remote storage** using `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. This avoids Render's ephemeral filesystem; no paid disk is required. Render startup refuses local-only storage. Keep the host's port/interface configuration and proxy trust correct. A static-only deployment cannot run this backend.
 
-The Dockerfile packages the web app and API only. Set `GROQ_API_KEY` and `AI_ENABLED=true` in Render’s Environment settings and redeploy the current code. Groq runs inference remotely; free-plan quotas and availability apply. No model weights are packaged. The Docker image has not been build-tested because Docker’s daemon was unavailable. See [DEPLOYMENT.md](DEPLOYMENT.md) before publishing.
+The Dockerfile packages the web app, API and small English OCR language data. Set `GROQ_API_KEY` and `AI_ENABLED=true` in Render’s Environment settings and redeploy the current code. Groq runs LLM inference remotely; free-plan quotas and availability apply. No LLM weights are packaged. OCR requires no key or runtime download. The Docker image has not been build-tested because Docker’s daemon was unavailable. See [DEPLOYMENT.md](DEPLOYMENT.md) before publishing.
 
-This prototype deliberately has a small, fintech-heavy catalog. It does not yet include continuous research refresh, confirmed vacancies, verified mailbox deliverability, OCR for scanned resumes, production account recovery, or automated sending. AI can produce awkward wording or unsupported claims, so every introduction needs review.
+OCR supports English, up to three pages needing recognition inside a PDF of at most ten pages and 5 MiB. Text and scanned pages can be mixed. PDF rendering and OCR run in sequential disposable processes, with one active extraction per app process, bounded page images and a shared 60-second deadline. Language data is bundled through npm. Nothing is saved until the user reviews and saves a profile. OCR can misread names, numbers, columns and skill spellings; its confidence score is not a correctness guarantee. The compiled Windows measurement used approximately 199–209 MiB for the Fastify parent plus the largest sequential worker on synthetic one- and three-page scans; this is not a Linux/Render memory certification. See [OCR verification](submission/ocr-verification.json).
+
+This prototype has a small curated catalog. It does not yet include continuous research refresh, confirmed vacancies, verified mailbox deliverability, production account recovery or automated sending. AI and OCR outputs both require review.
 
 ## Project structure
 

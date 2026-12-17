@@ -22,6 +22,7 @@
     "security:setup": "node scripts/setup-secure-runtime.mjs",
     "ai:evaluate": "node scripts/run-secure.mjs evaluate-ai",
     "verify:storage": "node scripts/run-secure.mjs verify-storage",
+    "verify:ocr": "node scripts/run-secure.mjs verify:ocr",
     "verify:ai-budget": "node scripts/run-secure.mjs verify-ai-budget",
     "storage:migrate": "node scripts/run-secure.mjs migrate-storage"
   },
@@ -36,12 +37,15 @@
     "@fastify/type-provider-typebox": "^5.0.0",
     "@libsql/client": "^0.17.0",
     "@sinclair/typebox": "^0.34.0",
+    "@tesseract.js-data/eng": "^1.0.0",
     "fastify": "^5.0.0",
     "pdf-parse": "^2.4.5",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",

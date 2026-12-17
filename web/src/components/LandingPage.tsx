@@ -4,7 +4,7 @@ import ProductShowcase from './ProductShowcase';
 
 const faqs = [
   { question: 'What does Outreach help me do?', answer: 'Add your background, explore relevant startup matches, and prepare a personal introduction. Review and edit every draft before copying it to your email app.' },
-  { question: 'Do I need a résumé to get started?', answer: 'No. Upload a text-based PDF, or enter your background, skills, and projects manually. You review the details before saving your profile.' },
+  { question: 'Do I need a résumé to get started?', answer: 'No. Upload a text PDF or an English scanned PDF (up to three scanned pages), or enter your background, skills, and projects manually. Review extracted details, especially OCR spellings, before saving.' },
   { question: 'Does this send emails for me?', answer: 'No. You can edit, save, review, and copy each email. Sending stays with you, and this assignment demo does not email founders.' },
   { question: 'Are the startups and founders in this demo real?', answer: 'The workspace contains ten researched companies with Indian operations or teams, source links and twelve selected founders. Five addresses have publication evidence; individual mailbox deliverability has not been verified. Landing-page previews use fictional examples.' },
   { question: 'Can I use AI without an API key?', answer: 'You do not need to provide a key as a visitor. The server connects to GPT-OSS through a Groq Free-plan account. Your browser downloads no model. You choose whether to share selected profile text, and rate limits apply.' },
