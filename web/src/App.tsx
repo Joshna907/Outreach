@@ -6,6 +6,7 @@ import { MatchesList, StartupDetail } from './components/Matches';
 import { DraftEditor, DraftList } from './components/Drafts';
 import { EmptyState, Notice, Pill, WorkspaceIcon } from './components/ui';
 import LandingPage from './components/LandingPage';
+import { aiPresentation } from './ai-presentation';
 
 const initialEdit = (draft: Draft): DraftEdit => ({ subject: draft.subject, body: draft.body, reviewed: draft.status === 'reviewed' });
 
@@ -212,6 +213,7 @@ export default function App() {
   }
 
   const startup = route.id && route.page === 'matches' ? startups.find(s => s.id === route.id) : undefined;
+  const aiState = aiPresentation(ai, booting || checkingAi);
   let content;
   if (booting) content = <div className="loading-panel" role="status">Opening your workspace…</div>;
   else if (bootError) content = <EmptyState title="We could not open your workspace." action={<button className="button primary" onClick={() => void bootstrap(expired)}>Try again</button>}>{bootError}</EmptyState>;
@@ -233,9 +235,9 @@ export default function App() {
       <nav aria-label="Main navigation"><a href="#profile" aria-current={route.page === 'profile' ? 'page' : undefined}><WorkspaceIcon kind="profile" /><span>Your profile</span>{profile && <span className="nav-meta">Saved</span>}</a><a href="#matches" aria-current={route.page === 'matches' ? 'page' : undefined}><WorkspaceIcon kind="matches" /><span>Startup matches</span></a><a href="#drafts" aria-current={route.page === 'drafts' ? 'page' : undefined}><WorkspaceIcon kind="drafts" /><span>Saved drafts</span><span className="nav-count">{drafts.length}{hasMoreDrafts ? '+' : ''}</span></a></nav>
       <div className="sidebar-footer"><strong>{profile?.name ?? 'Your workspace'}</strong><p>Build your profile. Find a relevant team. Start a thoughtful conversation.</p></div>
     </aside>
-    <div className="workspace"><header className="topbar"><span className="small muted">Your outreach workspace</span><button className="ai-status" onClick={() => void checkAi()} disabled={checkingAi} title="Check AI availability">{checkingAi ? 'Checking AI…' : ai?.available ? 'Backend AI ready' : 'Backend AI offline'}</button></header>
+    <div className="workspace"><header className="topbar"><span className="small muted">Your outreach workspace</span><button className="ai-status" onClick={() => void checkAi()} disabled={booting || checkingAi} title="Check AI availability">{aiState.label}</button></header>
       <main id="main-content" tabIndex={-1}>
-        {route.page !== 'drafts' && <section className="ai-studio" aria-labelledby="ai-studio-title"><div className="ai-studio-copy"><span className="eyebrow">Evidence-led AI writing</span><h2 id="ai-studio-title">Your experience. Their product. A specific introduction.</h2><p>{ai?.available ? 'The backend model is connected. Choose a founder to connect a real project to their work, then review the draft and its sources.' : 'The backend model is not connected yet. Templates are available; AI-only mode will report an error instead of pretending a template is AI.'}</p><div className="tag-row"><Pill>Free-plan AI</Pill><Pill>No browser model download</Pill><Pill>Review every claim</Pill></div></div><button className="button secondary" disabled={checkingAi} onClick={() => void checkAi()}>{checkingAi ? 'Checking…' : 'Check model connection'}</button></section>}
+        {route.page !== 'drafts' && <section className="ai-studio" aria-labelledby="ai-studio-title"><div className="ai-studio-copy"><span className="eyebrow">An introduction grounded in your work</span><h2 id="ai-studio-title">Your experience. Their product. A specific introduction.</h2><p role="status">{aiState.message}</p><div className="tag-row"><Pill>Profile-based drafts</Pill><Pill>Review before copying</Pill><Pill>No emails sent</Pill></div></div><button className="button secondary" disabled={booting || checkingAi} onClick={() => void checkAi()}>{booting || checkingAi ? 'Checking…' : 'Check AI connection'}</button></section>}
         <div className="demo-banner"><Pill tone="demo">Research sample</Pill><span>{startups.length} sourced companies with Indian operations or teams. Published addresses are not verified mailboxes. Nothing is sent.</span></div>
         {notice && <Notice kind={notice.kind ?? 'success'} action={<button className="text-button" onClick={() => setNotice(null)} aria-label="Dismiss notification">Dismiss</button>}>{notice.text}{notice.href && <> <a href={notice.href}>Open draft</a></>}</Notice>}
         {expired && <Notice kind="error" action={<button className="button secondary" onClick={() => void bootstrap(true)}>Start a new workspace</button>}>Your workspace session has expired. Your unsaved profile details remain on this page.</Notice>}
