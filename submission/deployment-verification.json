@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-17T09:21:25.651Z",
+  "checkedAt": "2026-12-17T12:31:03.922Z",
   "origin": "https://outreach-or8o.onrender.com",
   "sendingEnabled": false,
   "checks": [
@@ -32,13 +32,13 @@
   "strictAi": {
     "status": 201,
     "result": {
-      "id": "d8ca5011-f96b-4439-bfc5-72fa40a6e1ac",
+      "id": "49412337-861e-4b95-9673-2cc9dd600578",
       "startupId": "appsmith",
       "founderId": "abhishek-nayak",
       "selectedProject": {
         "index": 0,
         "name": "Accessible Forms",
-        "profileUpdatedAt": "2026-12-17T09:23:07.540Z"
+        "profileUpdatedAt": "2026-12-17T12:32:45.774Z"
       },
       "subject": "Accessible Forms for Appsmith",
       "body": "Hi Abhishek Nayak,\n\nI'm Deployment QA. I build accessible frontend interfaces with React and TypeScript.\n\nI was interested in this part of Appsmith's product: \"open-source platform for internal applications, dashboards and workflows connected to databases and APIs\"\n\nOne project I could discuss is Accessible Forms: \"Built a React form builder with keyboard navigation and inline validation.\"\n\nAs a starting point, I could build a small form-flow demo with keyboard navigation and validation, using dummy data, then review where users get stuck. This would be an experiment to discuss, rather than an assumption about your team's needs.\n\nWould you be open to a brief conversation about whether my background could fit Frontend Engineer work at Appsmith?\n\nBest,\nDeployment QA",
@@ -76,14 +76,14 @@
         "Source excerpts establish provenance, not independent verification of your experience. User edits are not automatically grounded.",
         "Generated through Groq hosted inference with your consent. Free-plan rate limits apply."
       ],
-      "createdAt": "2026-12-17T09:23:24.239Z",
-      "updatedAt": "2026-12-17T09:23:24.239Z",
+      "createdAt": "2026-12-17T12:33:00.354Z",
+      "updatedAt": "2026-12-17T12:33:00.354Z",
       "generation": {
         "requestedMode": "ai",
         "provider": "groq",
         "model": "openai/gpt-oss-20b",
         "fallbackReason": null,
-        "elapsedMs": 489,
+        "elapsedMs": 502,
         "groundingMode": "extractive-v2"
       }
     }

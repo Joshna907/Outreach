@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-17T12:33:00.428Z",
+  "readyForDemo": true,
+  "liveApiChecks": [
+    "Fresh cookie workspace, same-origin POST, Secure/HttpOnly cookie",
+    "Adding acceptable roles/locations preserves Appsmith score",
+    "Explicit untagged project retained in labelled template",
+    "Edit, review, save and reopen via independent HTTP request",
+    "Separate workspace cannot read draft",
+    "Real deployed extractive-v2 AI-only generation, concrete suggestion, edit/review/save/reopen and isolation",
+    "Weak selected project rejected in AI and automatic modes without saving a fallback",
+    "No sending endpoint"
+  ],
+  "strictAiStatus": 201,
+  "aiGenerationMs": 502,
+  "ocr": {
+    "status": 200,
+    "method": "pdf-ocr-and-rules",
+    "pages": 1,
+    "reviewRequired": true,
+    "profileAutomaticallySaved": false,
+    "invalidFileRejected": true,
+    "cleanupStatus": 204
+  },
+  "publicLinks": {
+    "product": true,
+    "repository": true,
+    "document": true,
+    "submissionForm": true
+  },
+  "document": {
+    "allNineHeadingsInOrder": true,
+    "matchesRepositoryText": true,
+    "costAndEmailFindingMethodDocumented": true
+  },
+  "research": {
+    "companies": 10,
+    "founders": 12,
+    "publishedAddresses": 5,
+    "mxFoundAddresses": 5,
+    "historicalAddressesNeedingReconfirmation": 3,
+    "mailboxVerified": 0,
+    "uniqueMailDomains": 3,
+    "paidApiCostUsd": 0
+  },
+  "sendingEnabled": false,
+  "submissionSent": false,
+  "remainingCaveats": [
+    "Individual founder mailbox deliverability remains unverified; historical publication is labelled.",
+    "Proofr late-submission eligibility has not been confirmed.",
+    "Free-tier quotas and bounded English OCR still apply."
+  ],
+  "previousValidation": "78 tests passed for the unchanged production code; final live flow independently rechecked."
+}
